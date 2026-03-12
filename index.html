@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essential A64–69 | 에듀케레 분석지</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2744;
+  --navy-mid: #253358;
+  --navy-light: #2e4080;
+  --gold: #c8a84b;
+  --gold-light: #e8c96a;
+  --cream: #faf8f3;
+  --cream-dark: #f0ece0;
+  --text: #1e1e2e;
+  --text-mid: #3a3a4e;
+  --text-light: #6b6b80;
+  --border: #d8d4c8;
+  --white: #ffffff;
+  --blue-box: #e8f0f8;
+  --blue-box-border: #2e5fa3;
+  --green-bg: #f0f7ee;
+  --yellow-bg: #fffbec;
+  --sidebar-w: 260px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+#sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 100;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+}
+
+.sidebar-header {
+  padding: 28px 20px 20px;
+  border-bottom: 1px solid rgba(200,168,75,0.3);
+}
+
+.sidebar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.sidebar-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--white);
+  line-height: 1.3;
+}
+
+.sidebar-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 6px;
+  letter-spacing: 0.5px;
+}
+
+.passage-nav {
+  flex: 1;
+  padding: 16px 0;
+  overflow-y: auto;
+}
+
+.passage-nav-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0 20px 8px;
+}
+
+.passage-btn {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.passage-btn:hover {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.9);
+}
+
+.passage-btn.active {
+  background: rgba(200,168,75,0.12);
+  border-left-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.passage-btn .p-num {
+  font-family: 'EB Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  display: block;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.passage-btn .p-topic {
+  font-size: 11px;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* ── MAIN ── */
+#main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── TOP HEADER ── */
+.top-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 36px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.passage-title-area .p-label {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.passage-title-area h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* ── TABS ── */
+.tab-bar {
+  display: flex;
+  gap: 2px;
+  background: var(--cream-dark);
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.tab-btn {
+  padding: 7px 14px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 12px;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.tab-btn:hover { background: rgba(255,255,255,0.7); color: var(--text); }
+
+.tab-btn.active {
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* ── CONTENT ── */
+.content-area {
+  padding: 36px;
+  max-width: 900px;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--navy);
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 8px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title .sec-num {
+  background: var(--navy);
+  color: var(--gold);
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ── SENTENCE CARD ── */
+.sentence-card {
+  margin-bottom: 28px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+.sentence-num-bar {
+  background: var(--navy);
+  color: var(--gold);
+  padding: 6px 16px;
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sentence-body {
+  padding: 16px 18px;
+}
+
+.eng-box {
+  background: var(--blue-box);
+  border: 1.5px solid var(--blue-box-border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-family: 'EB Garamond', serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #1a2040;
+  margin-bottom: 12px;
+}
+
+.slash-line {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.8;
+  padding: 0 4px;
+  margin-bottom: 14px;
+  border-left: 3px solid var(--gold);
+  padding-left: 12px;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.grammar-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.grammar-item {
+  background: var(--yellow-bg);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  border-left: 3px solid var(--gold);
+}
+
+.grammar-item .g-title {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 12.5px;
+  margin-bottom: 3px;
+  display: block;
+}
+
+.grammar-item .g-example {
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  color: #1a4080;
+  font-style: italic;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.grammar-item .g-point {
+  color: var(--text-mid);
+  font-size: 12px;
+  display: block;
+}
+
+/* ── GRAMMAR SUMMARY ── */
+.grammar-summary-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.gs-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.gs-num {
+  background: var(--navy);
+  color: var(--gold);
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.gs-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.gs-body {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.8;
+}
+
+.gs-evidence {
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: #1a4080;
+  background: var(--blue-box);
+  padding: 6px 12px;
+  border-radius: 4px;
+  margin: 6px 0;
+  display: block;
+}
+
+.gs-point {
+  margin-top: 6px;
+  padding: 6px 10px;
+  background: var(--yellow-bg);
+  border-radius: 4px;
+  font-size: 12.5px;
+  color: #5a4a00;
+  border-left: 3px solid var(--gold);
+}
+
+/* ── TRANSLATION ── */
+.translation-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px 32px;
+  line-height: 2.0;
+  font-size: 15px;
+  color: var(--text);
+  font-family: 'Noto Serif KR', serif;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+/* ── THEME ANALYSIS ── */
+.theme-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.theme-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.theme-card h4 {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.theme-card p {
+  font-size: 13.5px;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
+.structure-flow {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.structure-flow h4 {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.flow-steps {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+}
+
+.flow-step {
+  flex: 1;
+  padding: 12px 10px;
+  text-align: center;
+  position: relative;
+}
+
+.flow-step:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 16px;
+  z-index: 1;
+}
+
+.flow-step-label {
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.flow-step-text {
+  font-size: 12px;
+  color: var(--text-mid);
+  line-height: 1.5;
+  background: var(--cream);
+  padding: 8px;
+  border-radius: 6px;
+}
+
+/* ── QUESTIONS ── */
+.question-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.q-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.q-num {
+  background: var(--navy);
+  color: var(--white);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.q-type {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.q-text {
+  font-size: 13.5px;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.q-passage-box {
+  background: var(--blue-box);
+  border: 1px solid #c0d4ee;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #1a2a50;
+  margin-bottom: 14px;
+}
+
+.choices {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.choice-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-mid);
+  line-height: 1.6;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  user-select: none;
+}
+
+.choice-item:hover:not(.locked) { background: var(--cream-dark); border-color: var(--navy); }
+
+.choice-item.correct {
+  background: #e6f4ea;
+  border-color: #34a853;
+  color: #1a5c2a;
+}
+
+.choice-item.wrong {
+  background: #fce8e6;
+  border-color: #d93025;
+  color: #7a1a14;
+}
+
+.choice-item.reveal-correct {
+  background: #e6f4ea;
+  border-color: #34a853;
+  color: #1a5c2a;
+  opacity: 0.7;
+}
+
+.choice-item.locked { cursor: default; }
+
+.choice-num {
+  font-weight: 700;
+  color: inherit;
+  flex-shrink: 0;
+  min-width: 18px;
+}
+
+.choice-feedback {
+  margin-left: auto;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.q-result {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.7;
+  display: none;
+}
+
+.q-result.show { display: block; }
+.q-result.correct-result { background: #e6f4ea; color: #1a5c2a; border-left: 4px solid #34a853; }
+.q-result.wrong-result   { background: #fce8e6; color: #7a1a14; border-left: 4px solid #d93025; }
+
+.quiz-reset-btn {
+  margin-top: 10px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: var(--text-light);
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  transition: all 0.15s;
+  display: none;
+}
+
+.quiz-reset-btn:hover { background: var(--cream-dark); color: var(--text); }
+.quiz-reset-btn.show { display: inline-block; }
+
+/* ── ESSAY ── */
+.essay-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.essay-cond {
+  background: var(--green-bg);
+  border: 1px solid #b8ddb4;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: #2a5a26;
+  margin-bottom: 14px;
+  line-height: 1.7;
+}
+
+.answer-lines {
+  border-top: 1.5px solid var(--navy);
+  padding-top: 10px;
+  margin-top: 6px;
+}
+
+.answer-line {
+  border-bottom: 1px solid #ccc;
+  height: 32px;
+  margin-bottom: 4px;
+}
+
+/* ── ANSWER KEY ── */
+.answer-key-section {
+  background: var(--navy);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+.answer-key-section h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: var(--gold);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(200,168,75,0.3);
+}
+
+.answer-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.answer-table th {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-align: left;
+  padding: 6px 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+}
+
+.answer-table td {
+  padding: 8px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.85);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.answer-table td:first-child {
+  font-weight: 700;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+
+.model-answer-box {
+  background: rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 10px;
+}
+
+.model-answer-box .ma-label {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.model-answer-box p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.8;
+}
+
+/* ── DIVIDER ── */
+.sec-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+
+/* ── NOTICE TAG ── */
+.no-answer-tag {
+  display: inline-block;
+  background: rgba(200,168,75,0.15);
+  color: var(--gold);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-left: 6px;
+}
+
+/* ── FULL PASSAGE BOX ── */
+.full-passage-box {
+  background: var(--white);
+  border: 2px solid var(--navy);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 10px rgba(26,39,68,0.08);
+}
+
+.full-passage-label {
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.full-passage-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.full-passage-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 17px;
+  line-height: 2.0;
+  color: #1a2040;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">에듀케레 분석지</div>
+    <div class="sidebar-title">Essential<br>A64–69</div>
+    <div class="sidebar-sub">수능 영어 핵심 지문 분석</div>
+  </div>
+  <div class="passage-nav">
+    <div class="passage-nav-label">지문 선택</div>
+    <button class="passage-btn active" onclick="selectPassage(0)">
+      <span class="p-num">A-64</span>
+      <span class="p-topic">성찰적 사고와 감정적 성숙</span>
+    </button>
+    <button class="passage-btn" onclick="selectPassage(1)">
+      <span class="p-num">A-65</span>
+      <span class="p-topic">질문의 가치와 학습</span>
+    </button>
+    <button class="passage-btn" onclick="selectPassage(2)">
+      <span class="p-num">A-66</span>
+      <span class="p-topic">게임 중독과 접근성</span>
+    </button>
+    <button class="passage-btn" onclick="selectPassage(3)">
+      <span class="p-num">A-67</span>
+      <span class="p-topic">수학의 예측과 제어</span>
+    </button>
+    <button class="passage-btn" onclick="selectPassage(4)">
+      <span class="p-num">A-68</span>
+      <span class="p-topic">현재에 존재하는 자유</span>
+    </button>
+  </div>
+  <div class="sidebar-footer">© 에듀케레 · Essential Series</div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="top-header">
+    <div class="passage-title-area">
+      <div class="p-label" id="header-label">A-64</div>
+      <h1 id="header-title">성찰적 사고와 감정적 성숙</h1>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="selectTab('analysis')">① 문장분석</button>
+      <button class="tab-btn" onclick="selectTab('grammar')">② 문법총정리</button>
+      <button class="tab-btn" onclick="selectTab('translation')">③ 전문해석</button>
+      <button class="tab-btn" onclick="selectTab('theme')">④ 주제·구조</button>
+      <button class="tab-btn" onclick="selectTab('questions')">⑤ 변형문제</button>
+      <button class="tab-btn" onclick="selectTab('essay')">⑥ 서술형</button>
+      <button class="tab-btn" onclick="selectTab('answers')">✦ 정답지</button>
+    </div>
+  </div>
+
+  <div class="content-area">
+
+    <!-- ===== PASSAGE 0: 성찰적 사고 ===== -->
+    <div id="passage-0" class="passage-content">
+
+      <!-- ① 문장분석 -->
+      <div id="p0-analysis" class="tab-panel active">
+        <div class="section-title"><span class="sec-num">①</span> 문장 분석</div>
+
+        <div class="full-passage-box">
+          <div class="full-passage-label">전체 지문 · A-64</div>
+          <div class="full-passage-text">Few people have a good perspective in the heat of an emotional moment. Most individuals who enjoy the thrill of an experience try to go back and recapture it without first trying to evaluate it. In contrast, those who survive a traumatic experience usually avoid similar situations at all costs, which sometimes ties them into emotional knots. At those times, reflective thinking enables you to distance yourself from the intense emotions of particularly good or bad experiences and see them with fresh eyes. It involves stepping back from the immediate influence of emotions to analyze past events or situations with objectivity and clarity. You can see the thrills of the past in the light of emotional maturity and examine tragedies in the light of truth and logic. That process can help a person to stop carrying around a bunch of negative emotional baggage. Any feeling that can stand up to the light of truth and can be sustained over time has emotional integrity and is therefore worth dedicating your heart and mind to.</div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">① 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">Few people have a good perspective in the heat of an emotional moment.</div>
+            <div class="slash-line">거의 아무도 / 좋은 관점을 갖지 못한다 / 감정적 순간의 열기 속에서는.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【부정어 Few + 명사】</span>
+                <span class="g-example">Few people have a good perspective</span>
+                <span class="g-point">Few는 '거의 없는'의 부정적 의미. little(불가산)과 구별. ▶출제: few vs. a few 의미 차이 — a few는 긍정(약간 있는)</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【전치사구 in the heat of】</span>
+                <span class="g-example">in the heat of an emotional moment</span>
+                <span class="g-point">관용 표현 '~의 열기 속에서, 한창 ~하는 중에'. ▶출제: 전치사구의 수식 기능 및 관용적 어구 의미 추론</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">② 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">Most individuals who enjoy the thrill of an experience try to go back and recapture it without first trying to evaluate it.</div>
+            <div class="slash-line">경험의 스릴을 즐기는 / 대부분의 사람들은 / 되돌아가서 그것을 다시 포착하려 한다 / 먼저 그것을 평가하려 하지 않고.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【관계대명사 who (주격)】</span>
+                <span class="g-example">individuals who enjoy the thrill</span>
+                <span class="g-point">선행사 individuals를 수식하는 주격 관계대명사. ▶출제: who/which/that 선택 — 선행사가 사람이면 who/that</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【go back and recapture — 병렬 동사원형】</span>
+                <span class="g-example">try to go back and recapture it</span>
+                <span class="g-point">try to 뒤에 go back과 recapture가 and로 병렬. ▶출제: 공유된 to부정사에서 두 번째 동사원형 형태 유지 확인</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【without + 동명사】</span>
+                <span class="g-example">without first trying to evaluate it</span>
+                <span class="g-point">전치사 without 뒤에는 동명사(trying). ▶출제: without + 동명사(부정적 조건) vs. without + 명사</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">③ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">In contrast, those who survive a traumatic experience usually avoid similar situations at all costs, which sometimes ties them into emotional knots.</div>
+            <div class="slash-line">대조적으로, / 트라우마적 경험에서 살아남은 사람들은 / 대개 어떤 댓가를 치르더라도 유사한 상황을 피한다 / 이는 때로 그들을 감정적 매듭 속에 묶어 두기도 한다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【관계대명사 which — 계속적 용법】</span>
+                <span class="g-example">, which sometimes ties them into emotional knots</span>
+                <span class="g-point">앞 절 전체를 선행사로 받는 계속적 용법. 콤마 뒤 which = and this. ▶출제: 제한적 vs. 계속적 용법 구분, that으로 대체 불가</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【at all costs — 관용 부사구】</span>
+                <span class="g-example">avoid similar situations at all costs</span>
+                <span class="g-point">'어떤 대가를 치르더라도, 기필코'. 문맥상 부정적 의미(무조건적 회피). ▶출제: 관용 표현의 함축적 의미 추론</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">④ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">At those times, reflective thinking enables you to distance yourself from the intense emotions of particularly good or bad experiences and see them with fresh eyes.</div>
+            <div class="slash-line">그런 때에, / 성찰적 사고는 / 당신이 강렬한 감정들로부터 거리를 둘 수 있게 한다 / 특히 좋거나 나쁜 경험들의 / 그리고 그것들을 새로운 시각으로 볼 수 있게 한다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【enable + O + to-V (5형식)】</span>
+                <span class="g-example">enables you to distance yourself … and see them</span>
+                <span class="g-point">enable + 목적어 + to부정사 구조. distance와 see가 to를 공유해 병렬. ▶출제: enable/allow/permit + O + to-V 패턴 vs. make + O + 동사원형</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【재귀대명사 yourself】</span>
+                <span class="g-example">distance yourself from the intense emotions</span>
+                <span class="g-point">주어(you)와 목적어가 동일 대상일 때 재귀대명사 사용. ▶출제: 재귀 vs. 인칭대명사 선택 문제</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">⑤ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">It involves stepping back from the immediate influence of emotions to analyze past events or situations with objectivity and clarity.</div>
+            <div class="slash-line">그것은 / 감정의 즉각적 영향으로부터 물러서는 것을 포함한다 / 과거 사건이나 상황들을 분석하기 위해 / 객관성과 명료성을 갖고.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【involve + 동명사】</span>
+                <span class="g-example">involves stepping back</span>
+                <span class="g-point">involve는 목적어로 동명사를 취하는 동사. ▶출제: involve/avoid/finish/mind/enjoy + 동명사 vs. want/hope/decide + to부정사</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【to부정사 — 목적 (in order to)】</span>
+                <span class="g-example">to analyze past events or situations</span>
+                <span class="g-point">목적의 to부정사 = in order to analyze. ▶출제: 목적 to-V vs. 결과 to-V 구분</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">⑥ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">You can see the thrills of the past in the light of emotional maturity and examine tragedies in the light of truth and logic.</div>
+            <div class="slash-line">당신은 / 과거의 스릴들을 바라볼 수 있다 / 감정적 성숙의 관점에서 / 그리고 비극들을 검토할 수 있다 / 진실과 논리의 관점에서.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【병렬 구조 — can see … and examine】</span>
+                <span class="g-example">can see … and examine tragedies</span>
+                <span class="g-point">조동사 can이 see와 examine을 and로 병렬 연결. ▶출제: 공유 조동사 병렬에서 두 번째 동사의 형태(원형) 확인</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【in the light of — 관용 전치사구】</span>
+                <span class="g-example">in the light of emotional maturity</span>
+                <span class="g-point">'~의 관점에서, ~에 비추어'. ▶출제: 관용 전치사구 의미 추론 및 in light of와의 동의어 관계</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">⑦ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">That process can help a person to stop carrying around a bunch of negative emotional baggage.</div>
+            <div class="slash-line">그 과정은 / 사람이 할 수 있도록 도울 수 있다 / 부정적인 감정적 짐 한 묶음을 들고 다니는 것을 멈추도록.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【help + O + (to) V】</span>
+                <span class="g-example">help a person to stop carrying</span>
+                <span class="g-point">help는 목적격 보어로 to부정사/원형 모두 가능. ▶출제: help + O + (to) 동사원형 — to 유무에 따른 의미 차이 없음</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【stop + 동명사】</span>
+                <span class="g-example">stop carrying around a bunch of negative emotional baggage</span>
+                <span class="g-point">stop + 동명사 = '~하는 것을 멈추다'. stop + to부정사 = '~하기 위해 멈추다'. ▶출제: 동명사·to부정사 목적어에 따른 의미 변화 (수능 최빈출)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">⑧ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">Any feeling that can stand up to the light of truth and can be sustained over time has emotional integrity and is therefore worth dedicating your heart and mind to.</div>
+            <div class="slash-line">진실의 빛을 견딜 수 있고 / 시간이 지나도 지속될 수 있는 / 어떤 감정이든 / 감정적 진실성을 지닌다 / 그러므로 / 당신의 마음과 정신을 바칠 가치가 있다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【관계대명사절 that — 병렬 조동사】</span>
+                <span class="g-example">that can stand up to … and can be sustained</span>
+                <span class="g-point">선행사 Any feeling을 수식, that절 안에서 can stand와 can be sustained가 병렬. ▶출제: 병렬 내 능동(stand)/수동(be sustained) 형태 일치 확인</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【be worth + 동명사】</span>
+                <span class="g-example">is worth dedicating your heart and mind to</span>
+                <span class="g-point">be worth + 동명사 = '~할 가치가 있다'. 동명사의 의미상 목적어가 주어(feeling). ▶출제: be worth + 동명사 (to부정사 불가) — 수능 어법 빈출</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ② 문법총정리 -->
+      <div id="p0-grammar" class="tab-panel">
+        <div class="section-title"><span class="sec-num">②</span> 문법 총정리</div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">1</div><div class="gs-title">enable / help + 목적어 + to부정사 (5형식 사역·허용)</div></div>
+          <div class="gs-body">
+            <span class="gs-evidence">enables you to distance yourself … and see them (④문장)</span>
+            <span class="gs-evidence">help a person to stop carrying (⑦문장)</span>
+            <div class="gs-point">▶출제 포인트: enable/allow/permit은 반드시 to-V, help는 (to) V 모두 가능. make/let/have는 원형. 목적격 보어 형태로 출제 빈도 최상위.</div>
+          </div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">2</div><div class="gs-title">동명사 목적어 동사 — stop/involve/without</div></div>
+          <div class="gs-body">
+            <span class="gs-evidence">without first trying to evaluate it (②문장)</span>
+            <span class="gs-evidence">involves stepping back (⑤문장)</span>
+            <span class="gs-evidence">stop carrying around (⑦문장)</span>
+            <div class="gs-point">▶출제 포인트: stop + 동명사(중단) vs. stop + to부정사(목적). involve/avoid/finish/mind + 동명사 전용. 수능 어법 최빈출 유형.</div>
+          </div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">3</div><div class="gs-title">관계대명사 — 제한적 vs. 계속적 용법</div></div>
+          <div class="gs-body">
+            <span class="gs-evidence">individuals who enjoy the thrill (②문장) — 제한적</span>
+            <span class="gs-evidence">, which sometimes ties them into emotional knots (③문장) — 계속적</span>
+            <div class="gs-point">▶출제 포인트: 계속적 용법은 콤마 필수, that으로 대체 불가. which가 앞 절 전체를 받을 때 = and this.</div>
+          </div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">4</div><div class="gs-title">be worth + 동명사</div></div>
+          <div class="gs-body">
+            <span class="gs-evidence">is worth dedicating your heart and mind to (⑧문장)</span>
+            <div class="gs-point">▶출제 포인트: be worth + 동명사 (to부정사 불가). 동명사의 의미상 목적어 = 주어(feeling). 문장 끝 전치사 to 생략 불가.</div>
+          </div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">5</div><div class="gs-title">병렬 구조 — 공유된 조동사·to부정사</div></div>
+          <div class="gs-body">
+            <span class="gs-evidence">try to go back and recapture it (②문장)</span>
+            <span class="gs-evidence">can see … and examine (⑥문장)</span>
+            <span class="gs-evidence">can stand … and can be sustained (⑧문장)</span>
+            <div class="gs-point">▶출제 포인트: 병렬 연결된 동사들은 동일 품사·형태 유지. 공유 to/조동사 뒤 두 번째 동사는 원형. 수능 어법 오류 삽입 빈출 지점.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③ 전문해석 -->
+      <div id="p0-translation" class="tab-panel">
+        <div class="section-title"><span class="sec-num">③</span> 전문 해석</div>
+        <div class="translation-box">
+          감정적 순간의 열기 속에서 좋은 관점을 유지하는 사람은 거의 없다. 어떤 경험의 스릴을 즐기는 대부분의 사람들은 먼저 그 경험을 평가하려 하지 않은 채 되돌아가 그것을 다시 포착하려 한다. 반면, 트라우마적 경험에서 살아남은 사람들은 대개 어떤 대가를 치르더라도 유사한 상황을 피하는데, 이것이 때로는 그들을 감정적 매듭 속에 묶어 두기도 한다. 그런 때에 성찰적 사고는 특히 좋거나 나쁜 경험들의 강렬한 감정으로부터 거리를 두고 새로운 시각으로 그것들을 바라볼 수 있게 해 준다. 성찰적 사고는 감정의 즉각적 영향으로부터 물러서서 과거의 사건이나 상황들을 객관성과 명료성을 갖고 분석하는 것을 포함한다. 당신은 감정적 성숙의 관점에서 과거의 스릴들을 바라보고, 진실과 논리의 관점에서 비극들을 검토할 수 있다. 그 과정은 사람이 부정적인 감정의 짐 한 묶음을 들고 다니는 것을 멈추는 데 도움이 될 수 있다. 진실의 빛을 견뎌내고 시간이 지나도 지속될 수 있는 어떤 감정이든 감정적 진실성을 지니며, 그러므로 마음과 정신을 바칠 가치가 있다.
+        </div>
+      </div>
+
+      <!-- ④ 주제·구조 -->
+      <div id="p0-theme" class="tab-panel">
+        <div class="section-title"><span class="sec-num">④</span> 주제 · 요지 · 구조 분석</div>
+        <div class="theme-grid">
+          <div class="theme-card">
+            <h4>주제</h4>
+            <p>성찰적 사고를 통한 감정으로부터의 거리두기와 감정적 성숙</p>
+          </div>
+          <div class="theme-card">
+            <h4>요지</h4>
+            <p>성찰적 사고는 극단적 감정 경험에서 객관적 거리를 확보하게 하여 감정적 진실성을 판단하는 기준이 된다.</p>
+          </div>
+          <div class="theme-card">
+            <h4>핵심어</h4>
+            <p>reflective thinking / emotional maturity / objectivity / emotional integrity</p>
+          </div>
+          <div class="theme-card">
+            <h4>어조</h4>
+            <p>설득적·교훈적. 두 가지 대조적 반응(스릴 추구 vs. 회피)을 제시 후 성찰적 사고를 해법으로 제안.</p>
+          </div>
+        </div>
+        <div class="structure-flow">
+          <h4>글의 구조</h4>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="flow-step-label">문제 제기</div>
+              <div class="flow-step-text">감정 순간에<br>관점 부재<br>(①②③)</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-label">해결책 제시</div>
+              <div class="flow-step-text">성찰적 사고의<br>개념과 기능<br>(④⑤)</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-label">구체적 효과</div>
+              <div class="flow-step-text">감정적 성숙으로<br>과거 재해석<br>(⑥⑦)</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-step-label">결론</div>
+              <div class="flow-step-text">감정적 진실성의<br>기준 제시<br>(⑧)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p0-questions" class="tab-panel">
+        <div class="section-title"><span class="sec-num">⑤</span> 변형문제</div>
+
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q1</span><span class="q-type">주제 추론</span></div>
+          <div class="q-text">다음 글의 주제로 가장 적절한 것은?</div>
+          <ul class="choices" data-qid="p0q1">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> the psychological damage caused by traumatic experiences<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> the role of emotions in motivating human behavior<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">③</span> how reflective thinking helps us gain emotional clarity and integrity<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> the importance of seeking thrilling experiences for personal growth<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> ways to overcome emotional trauma through social support<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p0q1-result"></div>
+          <button class="quiz-reset-btn" id="p0q1-reset" onclick="resetQuiz('p0q1')">↺ 다시 풀기</button>
+        </div>
+
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q2</span><span class="q-type">빈칸 추론</span></div>
+          <div class="q-text">다음 글의 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+          <div class="q-passage-box">At those times, reflective thinking enables you to ________ from the intense emotions of particularly good or bad experiences and see them with fresh eyes.</div>
+          <ul class="choices" data-qid="p0q2">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> learn<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">②</span> distance yourself<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> protect others<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> recover quickly<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> express freely<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p0q2-result"></div>
+          <button class="quiz-reset-btn" id="p0q2-reset" onclick="resetQuiz('p0q2')">↺ 다시 풀기</button>
+        </div>
+
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q3</span><span class="q-type">어법 오류</span></div>
+          <div class="q-text">다음 글의 밑줄 친 부분 중 어법상 틀린 것은?</div>
+          <div class="q-passage-box">Reflective thinking enables you to distance yourself from intense emotions and ③<u>examining</u> them with fresh eyes. It involves ④stepping back to analyze past events. Any feeling that can stand up to truth and ⑤be sustained over time has emotional integrity.</div>
+          <ul class="choices" data-qid="p0q3">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> who<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> recapture<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">③</span> examining → examine (enable + O + to-V 병렬)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> stepping<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> be sustained<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p0q3-result"></div>
+          <button class="quiz-reset-btn" id="p0q3-reset" onclick="resetQuiz('p0q3')">↺ 다시 풀기</button>
+        </div>
+
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q4</span><span class="q-type">내용 불일치</span></div>
+          <div class="q-text">다음 글의 내용과 일치하지 않는 것은?</div>
+          <ul class="choices" data-qid="p0q4">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> 감정적 순간에는 좋은 관점을 갖기 어렵다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> 스릴을 즐기는 사람들은 경험을 평가하지 않고 재현하려 한다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">③</span> 트라우마 경험자들은 유사한 상황을 적극적으로 추구하는 경향이 있다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> 성찰적 사고는 감정적 성숙의 관점에서 과거를 재해석하게 한다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> 진실의 빛 앞에 지속될 수 있는 감정은 감정적 진실성을 지닌다.<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p0q4-result"></div>
+          <button class="quiz-reset-btn" id="p0q4-reset" onclick="resetQuiz('p0q4')">↺ 다시 풀기</button>
+        </div>
+
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q5</span><span class="q-type">글의 순서</span></div>
+          <div class="q-text">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+          <div class="q-passage-box">Few people have a good perspective in the heat of an emotional moment. Most individuals who enjoy the thrill of an experience try to go back and recapture it without first trying to evaluate it.<br><br>(A) You can see the thrills of the past in the light of emotional maturity and examine tragedies in the light of truth and logic. That process can help a person to stop carrying around a bunch of negative emotional baggage.<br><br>(B) In contrast, those who survive a traumatic experience usually avoid similar situations at all costs. At those times, reflective thinking enables you to distance yourself from the intense emotions.<br><br>(C) It involves stepping back from the immediate influence of emotions to analyze past events or situations with objectivity and clarity.</div>
+          <ul class="choices" data-qid="p0q5">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> (A) - (B) - (C)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> (B) - (A) - (C)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">③</span> (B) - (C) - (A)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> (C) - (A) - (B)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> (C) - (B) - (A)<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p0q5-result"></div>
+          <button class="quiz-reset-btn" id="p0q5-reset" onclick="resetQuiz('p0q5')">↺ 다시 풀기</button>
+        </div>
+      </div>
+
+      <!-- ⑥ 서술형 -->
+      <div id="p0-essay" class="tab-panel">
+        <div class="section-title"><span class="sec-num">⑥</span> 서술형 문제 <span class="no-answer-tag">모범답안 별도</span></div>
+
+        <div class="essay-block">
+          <div class="q-header"><span class="q-num">서술형 1</span><span class="q-type">빈칸 요약 완성</span></div>
+          <div class="essay-cond">
+            【조건】<br>
+            · 빈칸 (A)와 (B)에 본문에서 찾아 알맞은 형태로 쓸 것<br>
+            · (A)는 2단어, (B)는 1단어
+          </div>
+          <div class="q-text">다음은 위 글의 요약문입니다. 빈칸을 완성하시오.</div>
+          <div class="q-passage-box">Reflective thinking allows people to gain (A) ________ from strong emotions and evaluate past experiences using (B) ________ and logic, thereby developing emotional integrity.</div>
+          <div class="answer-lines">
+            <div class="answer-line"></div>
+            <div class="answer-line"></div>
+          </div>
+        </div>
+
+        <div class="essay-block">
+          <div class="q-header"><span class="q-num">서술형 2</span><span class="q-type">영어로 서술</span></div>
+          <div class="essay-cond">
+            【조건】<br>
+            · 본문의 내용을 바탕으로 영어로 서술할 것<br>
+            · 반드시 "emotional integrity"를 포함할 것<br>
+            · 10단어 이상으로 쓸 것
+          </div>
+          <div class="q-text">본문에 따르면, 감정적 진실성(emotional integrity)을 지닌 감정이란 어떤 조건을 충족해야 하는지 영어로 설명하시오.</div>
+          <div class="answer-lines">
+            <div class="answer-line"></div>
+            <div class="answer-line"></div>
+            <div class="answer-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 정답지 -->
+      <div id="p0-answers" class="tab-panel">
+        <div class="section-title"><span class="sec-num">✦</span> 정답 및 해설</div>
+        <div class="answer-key-section">
+          <h3>변형문제 정답</h3>
+          <table class="answer-table">
+            <tr><th>문항</th><th>정답</th><th>해설</th></tr>
+            <tr><td>Q1</td><td>③</td><td>성찰적 사고로 감정적 명확성과 진실성을 얻는 방법이 글의 핵심 주제.</td></tr>
+            <tr><td>Q2</td><td>②</td><td>빈칸 뒤 "stepping back from the immediate influence of emotions"와 의미상 distance yourself가 연결.</td></tr>
+            <tr><td>Q3</td><td>③</td><td>enable + O + to-V 병렬: distance yourself and <u>examine</u> (→ examining ✗). 동사원형 examine이 되어야 함.</td></tr>
+            <tr><td>Q4</td><td>③</td><td>트라우마 경험자들은 유사 상황을 '기필코 피한다(avoid at all costs)'고 했으므로 '적극 추구'는 불일치.</td></tr>
+            <tr><td>Q5</td><td>③</td><td>(B) 두 가지 반응 대비 → 성찰적 사고 도입 / (C) 성찰적 사고의 구체적 내용 / (A) 효과와 결론.</td></tr>
+          </table>
+        </div>
+        <div class="answer-key-section">
+          <h3>서술형 모범답안</h3>
+          <div class="model-answer-box">
+            <div class="ma-label">서술형 1</div>
+            <p>(A) fresh eyes / emotional distance (중 1가지 인정)<br>(B) truth</p>
+          </div>
+          <div class="model-answer-box" style="margin-top:12px">
+            <div class="ma-label">서술형 2</div>
+            <p>A feeling has emotional integrity when it can stand up to the light of truth and be sustained over time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END PASSAGE 0 -->
+
+    <!-- ===== PASSAGE 1: 질문의 가치 ===== -->
+    <div id="passage-1" class="passage-content" style="display:none">
+
+      <div id="p1-analysis" class="tab-panel active">
+        <div class="section-title"><span class="sec-num">①</span> 문장 분석</div>
+
+        <div class="full-passage-box">
+          <div class="full-passage-label">전체 지문 · A-65</div>
+          <div class="full-passage-text">Have you ever known someone who, no matter what the question is, always has an answer? The mailman, Cliff Clavin of the sitcom Cheers, comes to mind here. On the show, Cliff appeared to be utterly incapable of saying "I don't know." For Cliff and for the rest of us in real life, this obsession with providing answers is connected to difficulty in learning, as we have, in our society, whole systems for the object of qualifying answers. These systems are integrated throughout our entire educational process as grading. What if, on the other hand, we had a system of qualifying the best questions? What if we had teachers and leaders who convened sessions in which questions would be listened to and those deemed "best" would be acknowledged and acted upon? Would this lead to a new opening for learning, to a context in which learning would flourish? I say it would. But we'll never move in that direction as long as we think learning and knowing have to do primarily with "having the answers."</div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">① 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">Have you ever known someone who, no matter what the question is, always has an answer?</div>
+            <div class="slash-line">당신은 / 누군가를 알고 있었던 적이 있는가 / 질문이 무엇이든 간에 / 항상 답을 가진 사람을?</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【현재완료 경험 (Have you ever ~?)】</span>
+                <span class="g-example">Have you ever known someone</span>
+                <span class="g-point">「have + p.p.」 경험 용법. ever는 경험의 강조. ▶출제: 현재완료 경험 vs. 단순과거 구별</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【양보 부사절 no matter what】</span>
+                <span class="g-example">no matter what the question is</span>
+                <span class="g-point">= whatever the question is. '~이 무엇이든'. ▶출제: no matter what/who/how = whatever/whoever/however 교체 문제</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">② 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">For Cliff and for the rest of us in real life, this obsession with providing answers is connected to difficulty in learning, as we have, in our society, whole systems for the object of qualifying answers.</div>
+            <div class="slash-line">클리프와 현실의 우리 모두에게 / 답을 제공하려는 이 강박은 / 학습의 어려움과 연결된다 / 왜냐하면 우리 사회에는 / 답을 검증하는 것을 목적으로 하는 / 전체적인 시스템이 있기 때문이다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【be connected to — 수동태】</span>
+                <span class="g-example">is connected to difficulty in learning</span>
+                <span class="g-point">「be + p.p. + to」 수동 구조. ▶출제: 수동태에서 by 이외의 전치사 사용 (connected to, interested in 등)</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【as 접속사 (이유)】</span>
+                <span class="g-example">as we have … whole systems for the object of qualifying answers</span>
+                <span class="g-point">as = because. 이유의 부사절. ▶출제: as의 다의성 — 이유/시간/비례/양태 구분</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">③ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">These systems are integrated throughout our entire educational process as grading.</div>
+            <div class="slash-line">이러한 시스템들은 / 통합되어 있다 / 우리의 전체 교육 과정 전반에 걸쳐 / 성적 평가라는 형태로.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【수동태 are integrated】</span>
+                <span class="g-example">These systems are integrated throughout</span>
+                <span class="g-point">행위자가 불분명한 일반적 사실에 수동태 사용. ▶출제: 능동/수동 전환 및 by-행위자 생략</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">④ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">What if, on the other hand, we had a system of qualifying the best questions?</div>
+            <div class="slash-line">만약, 반면에 / 우리가 최고의 질문들을 검증하는 시스템을 가지고 있다면 어떨까?</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【What if + 가정법 과거】</span>
+                <span class="g-example">What if we had a system of qualifying the best questions?</span>
+                <span class="g-point">「What if + 주어 + 과거동사?」= '만약 ~하다면 어떨까?' 가정법 과거. ▶출제: 가정법 과거 동사 형태(had), if절 vs. 주절 형태 구분</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">⑤ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">What if we had teachers and leaders who convened sessions in which questions would be listened to and those deemed "best" would be acknowledged and acted upon?</div>
+            <div class="slash-line">만약 우리에게 / 교사와 리더들이 있다면 어떨까 / 질문이 경청되고 / '최고'로 여겨지는 것들이 / 인정받고 그에 따라 행동되는 / 회의를 소집하는?</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【전치사 + 관계대명사 in which】</span>
+                <span class="g-example">sessions in which questions would be listened to</span>
+                <span class="g-point">= sessions where questions would be listened to. in which는 관계부사 where로 대체 가능. ▶출제: 전치사+관계대명사 vs. 관계부사 교체</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【과거분사 후치수식 deemed】</span>
+                <span class="g-example">those deemed "best"</span>
+                <span class="g-point">= those that are deemed "best". 과거분사구가 those를 후치수식. ▶출제: 능동(deeming) vs. 수동(deemed) 분사 선택</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">⑥ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">Would this lead to a new opening for learning, to a context in which learning would flourish?</div>
+            <div class="slash-line">이것이 / 새로운 학습의 열림으로 이어질까 / 학습이 번성할 수 있는 맥락으로?</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【lead to + 명사 / 전치사+관계대명사 반복】</span>
+                <span class="g-example">lead to a context in which learning would flourish</span>
+                <span class="g-point">lead to + 명사 병렬 (a new opening / a context). in which = where. ▶출제: lead to의 전치사 to 뒤 명사(구) 형태</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">⑦ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">But we'll never move in that direction as long as we think learning and knowing have to do primarily with "having the answers."</div>
+            <div class="slash-line">그러나 우리는 / 절대 그 방향으로 나아가지 못할 것이다 / 우리가 학습과 앎이 / 주로 '답을 갖는 것'과 관련이 있다고 생각하는 한.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【as long as — 조건 접속사】</span>
+                <span class="g-example">as long as we think learning and knowing have to do with</span>
+                <span class="g-point">'~하는 한'. 조건의 접속사. ▶출제: as long as vs. as far as 의미 구별 — as long as(조건), as far as(범위)</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【have to do with — 관용 표현】</span>
+                <span class="g-example">have to do primarily with "having the answers"</span>
+                <span class="g-point">'~와 관련이 있다'. have nothing to do with(무관), have much to do with(많은 관련). ▶출제: 관용 표현 의미 및 부정/긍정 변형</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="p1-grammar" class="tab-panel">
+        <div class="section-title"><span class="sec-num">②</span> 문법 총정리</div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">1</div><div class="gs-title">no matter what = whatever (양보 복합 관계사)</div></div>
+          <div class="gs-body"><span class="gs-evidence">no matter what the question is, always has an answer (①문장)</span><div class="gs-point">▶출제: no matter + 의문사 = 복합관계부사. what/who/how/when/where 교체 및 어순 확인.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">2</div><div class="gs-title">What if + 가정법 과거</div></div>
+          <div class="gs-body"><span class="gs-evidence">What if we had a system of qualifying the best questions? (④문장)</span><div class="gs-point">▶출제: What if + 과거동사 → 현재 사실의 반대 가정. 주절(would + 동사원형) 생략된 형태.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">3</div><div class="gs-title">전치사 + 관계대명사 (in which)</div></div>
+          <div class="gs-body"><span class="gs-evidence">sessions in which questions would be listened to (⑤문장)</span><span class="gs-evidence">a context in which learning would flourish (⑥문장)</span><div class="gs-point">▶출제: 전치사 + which = 관계부사 where. 전치사는 선행사의 의미에 맞게 선택.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">4</div><div class="gs-title">과거분사 후치수식</div></div>
+          <div class="gs-body"><span class="gs-evidence">those deemed "best" would be acknowledged and acted upon (⑤문장)</span><div class="gs-point">▶출제: 명사 뒤 과거분사 = 수동 관계. 능동(deeming) vs. 수동(deemed) 선택 문제.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">5</div><div class="gs-title">as long as vs. as far as (조건 vs. 범위)</div></div>
+          <div class="gs-body"><span class="gs-evidence">as long as we think learning and knowing have to do with "having the answers" (⑦문장)</span><div class="gs-point">▶출제: as long as(~하는 한, 조건) / as far as(~하는 한, 범위·지식). 문맥에 맞는 접속사 선택.</div></div>
+        </div>
+      </div>
+
+      <div id="p1-translation" class="tab-panel">
+        <div class="section-title"><span class="sec-num">③</span> 전문 해석</div>
+        <div class="translation-box">
+          질문이 무엇이든 간에 항상 답을 가진 사람을 알고 있었던 적이 있는가? 시트콤 《Cheers》의 우편배달부 클리프 클레이빈이 떠오른다. 프로그램에서 클리프는 "모르겠다"는 말을 전혀 할 수 없는 것처럼 보였다. 클리프와 현실의 우리 모두에게 있어서, 답을 제공하려는 이 강박은 학습의 어려움과 연결된다. 왜냐하면 우리 사회에는 답을 검증하는 것을 목적으로 하는 전체적인 시스템이 있기 때문이다. 이러한 시스템들은 성적 평가라는 형태로 우리의 전체 교육 과정 전반에 걸쳐 통합되어 있다. 반면에, 만약 우리가 최고의 질문들을 검증하는 시스템을 가지고 있다면 어떨까? 만약 우리에게 질문이 경청되고, '최고'로 여겨지는 질문들이 인정받고 그에 따라 행동되는 회의를 소집하는 교사와 리더들이 있다면 어떨까? 이것이 학습이 번성할 수 있는 맥락인 새로운 학습의 장으로 이어질까? 나는 그럴 것이라고 생각한다. 그러나 우리가 학습과 앎이 주로 '답을 갖는 것'과 관련이 있다고 생각하는 한, 우리는 절대 그 방향으로 나아가지 못할 것이다.
+        </div>
+      </div>
+
+      <div id="p1-theme" class="tab-panel">
+        <div class="section-title"><span class="sec-num">④</span> 주제 · 요지 · 구조 분석</div>
+        <div class="theme-grid">
+          <div class="theme-card"><h4>주제</h4><p>답보다 질문을 중시하는 교육 시스템의 필요성</p></div>
+          <div class="theme-card"><h4>요지</h4><p>답을 제공하는 것에 집착하는 교육 시스템이 학습을 저해하며, 좋은 질문을 장려하는 시스템으로의 전환이 필요하다.</p></div>
+          <div class="theme-card"><h4>핵심어</h4><p>obsession with answers / qualifying the best questions / learning would flourish</p></div>
+          <div class="theme-card"><h4>어조</h4><p>비판적·제안적. 현행 교육 시스템을 비판하고 가정법으로 대안적 가능성을 제시.</p></div>
+        </div>
+        <div class="structure-flow">
+          <h4>글의 구조</h4>
+          <div class="flow-steps">
+            <div class="flow-step"><div class="flow-step-label">도입</div><div class="flow-step-text">답 강박 인물<br>클리프 예시<br>(①②)</div></div>
+            <div class="flow-step"><div class="flow-step-label">현황 비판</div><div class="flow-step-text">현 교육 시스템<br>= 답 검증 중심<br>(③)</div></div>
+            <div class="flow-step"><div class="flow-step-label">대안 제시</div><div class="flow-step-text">질문 중심<br>시스템 가정<br>(④⑤⑥)</div></div>
+            <div class="flow-step"><div class="flow-step-label">결론</div><div class="flow-step-text">인식 전환<br>필요성<br>(⑦)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p1-questions" class="tab-panel">
+        <div class="section-title"><span class="sec-num">⑤</span> 변형문제</div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q1</span><span class="q-type">주제 추론</span></div>
+          <div class="q-text">다음 글의 주제로 가장 적절한 것은?</div>
+          <ul class="choices" data-qid="p1q1">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> the history of grading systems in modern education<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> why television characters reflect social norms<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">③</span> the need to shift from answer-based to question-based learning<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> how leaders can improve meeting efficiency<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> the psychological burden of not knowing answers<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p1q1-result"></div>
+          <button class="quiz-reset-btn" id="p1q1-reset" onclick="resetQuiz('p1q1')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q2</span><span class="q-type">빈칸 추론</span></div>
+          <div class="q-text">다음 글의 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+          <div class="q-passage-box">For Cliff and for the rest of us in real life, this obsession with providing answers is connected to difficulty in learning, as we have whole systems for the object of ________. These systems are integrated throughout our entire educational process as grading.</div>
+          <ul class="choices" data-qid="p1q2">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> encouraging creative thinking<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">②</span> qualifying answers<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> promoting collaboration<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> developing critical questions<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> reducing academic pressure<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p1q2-result"></div>
+          <button class="quiz-reset-btn" id="p1q2-reset" onclick="resetQuiz('p1q2')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q3</span><span class="q-type">어법 오류</span></div>
+          <div class="q-text">다음 글의 밑줄 친 부분 중 어법상 틀린 것은?</div>
+          <div class="q-passage-box">This obsession with providing answers ①<u>is connected</u> to difficulty in learning. What if we ②<u>had</u> teachers who convened sessions ③<u>in which</u> questions would be listened to and those ④<u>deeming</u> "best" would be acknowledged? We'll never move in that direction ⑤<u>as long as</u> we think learning has to do with "having the answers."</div>
+          <ul class="choices" data-qid="p1q3">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> is connected<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> had<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> in which<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">④</span> deeming → deemed (those가 수동 관계)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> as long as<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p1q3-result"></div>
+          <button class="quiz-reset-btn" id="p1q3-reset" onclick="resetQuiz('p1q3')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q4</span><span class="q-type">내용 불일치</span></div>
+          <div class="q-text">다음 글의 내용과 일치하지 않는 것은?</div>
+          <ul class="choices" data-qid="p1q4">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> 클리프는 시트콤 Cheers에 등장하는 우편배달부이다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> 답을 검증하는 시스템은 교육 과정 전반에 통합되어 있다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> 필자는 질문 중심의 교육 시스템이 학습을 번성시킬 것이라고 주장한다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">④</span> 필자는 현재 교육 시스템이 이미 질문을 충분히 장려하고 있다고 본다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> 답 제공 강박은 학습의 어려움과 연결된다고 언급된다.<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p1q4-result"></div>
+          <button class="quiz-reset-btn" id="p1q4-reset" onclick="resetQuiz('p1q4')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q5</span><span class="q-type">글의 순서</span></div>
+          <div class="q-text">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+          <div class="q-passage-box">Have you ever known someone who, no matter what the question is, always has an answer? The mailman, Cliff Clavin of the sitcom Cheers, comes to mind here.<br><br>(A) What if, on the other hand, we had a system of qualifying the best questions? Would this lead to a new opening for learning? I say it would.<br><br>(B) On the show, Cliff appeared to be utterly incapable of saying "I don't know." For Cliff and for the rest of us, this obsession with providing answers is connected to difficulty in learning.<br><br>(C) These systems are integrated throughout our entire educational process as grading. But we'll never move in that direction as long as we think learning has to do with "having the answers."</div>
+          <ul class="choices" data-qid="p1q5">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> (A) - (B) - (C)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> (A) - (C) - (B)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> (B) - (A) - (C)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">④</span> (B) - (C) - (A)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> (C) - (A) - (B)<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p1q5-result"></div>
+          <button class="quiz-reset-btn" id="p1q5-reset" onclick="resetQuiz('p1q5')">↺ 다시 풀기</button>
+        </div>
+      </div>
+
+      <div id="p1-essay" class="tab-panel">
+        <div class="section-title"><span class="sec-num">⑥</span> 서술형 문제 <span class="no-answer-tag">모범답안 별도</span></div>
+        <div class="essay-block">
+          <div class="q-header"><span class="q-num">서술형 1</span><span class="q-type">빈칸 요약 완성</span></div>
+          <div class="essay-cond">【조건】 빈칸 (A)와 (B)에 본문에서 찾아 알맞은 형태로 쓸 것. (A) 2단어, (B) 1단어.</div>
+          <div class="q-passage-box">Our education system, focused on (A) ________, hinders learning. Moving toward a system that values the best (B) ________ could open new possibilities for learning.</div>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div></div>
+        </div>
+        <div class="essay-block">
+          <div class="q-header"><span class="q-num">서술형 2</span><span class="q-type">우리말로 서술</span></div>
+          <div class="essay-cond">【조건】 본문의 내용을 바탕으로 우리말로 서술할 것. 두 가지 내용을 포함할 것. 60자 이내.</div>
+          <div class="q-text">필자가 제안하는 새로운 교육 시스템의 특징 두 가지를 서술하시오.</div>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+        </div>
+      </div>
+
+      <div id="p1-answers" class="tab-panel">
+        <div class="section-title"><span class="sec-num">✦</span> 정답 및 해설</div>
+        <div class="answer-key-section">
+          <h3>변형문제 정답</h3>
+          <table class="answer-table">
+            <tr><th>문항</th><th>정답</th><th>해설</th></tr>
+            <tr><td>Q1</td><td>③</td><td>글 전체가 답 중심 교육의 문제를 비판하고 질문 중심 학습으로의 전환을 제안하는 내용.</td></tr>
+            <tr><td>Q2</td><td>②</td><td>바로 뒤 문장 "These systems are integrated … as grading"이 답 검증 시스템을 가리킴.</td></tr>
+            <tr><td>Q3</td><td>④</td><td>those deemed "best": those가 수동 관계이므로 과거분사 deemed. deeming(능동)은 오류.</td></tr>
+            <tr><td>Q4</td><td>④</td><td>필자는 현 시스템이 질문을 장려하지 않는다고 비판함. "충분히 장려한다"는 내용 없음.</td></tr>
+            <tr><td>Q5</td><td>④</td><td>(B) 클리프 사례 심화 → 답 강박과 학습 연결 / (C) 현 시스템 = 성적 평가 / (A) 대안 제시 및 결론.</td></tr>
+          </table>
+        </div>
+        <div class="answer-key-section">
+          <h3>서술형 모범답안</h3>
+          <div class="model-answer-box"><div class="ma-label">서술형 1</div><p>(A) qualifying answers<br>(B) questions</p></div>
+          <div class="model-answer-box" style="margin-top:12px"><div class="ma-label">서술형 2</div><p>질문을 경청하는 회의를 소집하고, 가장 좋은 질문을 인정하여 그에 따라 행동하는 시스템.</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- END PASSAGE 1 -->
+
+    <!-- ===== PASSAGE 2: 게임 중독 ===== -->
+    <div id="passage-2" class="passage-content" style="display:none">
+      <div id="p2-analysis" class="tab-panel active">
+        <div class="section-title"><span class="sec-num">①</span> 문장 분석</div>
+
+        <div class="full-passage-box">
+          <div class="full-passage-label">전체 지문 · A-66</div>
+          <div class="full-passage-text">The addictive pull of gaming has only been strengthened by improvements in games' graphics, audio quality, realism, speedier downloads, and all-the-time-everywhere availability through mobile devices. Undoubtedly, availability is a key factor in all forms of addiction, according to Douglas Gentile, a distinguished professor of psychology at Iowa State University. ① "If there isn't a game available on your device, you're not going to get addicted to it," he stated in an interview. ② Likewise, no matter how far you are from games, resisting the temptation is never easy. ③ With games "more available and ubiquitous on every screen that we have around us," he says, compulsive playing is likely to continue to grow. ④ Indeed, transforming gaming into a ubiquitous presence, an obsession and "addiction" for everyone, has been the gaming industry's stated goal for the last decade. ⑤ The idea has been to expand markets beyond small reserves of enthusiastic gamers into the entertainment mainstream — to "sell to more people rather than sell more and more to less people," as Nintendo executive Cammie Dunaway has described it.</div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">① 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">The addictive pull of gaming has only been strengthened by improvements in games' graphics, audio quality, realism, speedier downloads, and all-the-time-everywhere availability through mobile devices.</div>
+            <div class="slash-line">게임의 중독적 끌림은 / 오직 강화되어 왔다 / 게임의 그래픽, 음질, 사실감, 더 빠른 다운로드, 그리고 모바일 기기를 통한 언제 어디서나의 이용 가능성의 향상에 의해.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【현재완료 수동태 has been strengthened】</span>
+                <span class="g-example">has only been strengthened by improvements</span>
+                <span class="g-point">「have + been + p.p.」 현재완료 수동. ▶출제: 현재완료 수동 형태 확인 및 by 이하 행위자</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【복합 형용사 all-the-time-everywhere】</span>
+                <span class="g-example">all-the-time-everywhere availability</span>
+                <span class="g-point">하이픈으로 연결된 복합 형용사가 명사 수식. ▶출제: 복합 형용사의 형태(하이픈 연결)와 부사 불가 확인</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">② 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">Undoubtedly, availability is a key factor in all forms of addiction, according to Douglas Gentile, a distinguished professor of psychology at Iowa State University.</div>
+            <div class="slash-line">의심할 여지 없이 / 접근성은 / 중독의 모든 형태에서 핵심 요인이다 / 아이오와 주립대의 심리학 저명 교수인 더글라스 젠타일에 따르면.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【동격 명사구】</span>
+                <span class="g-example">Douglas Gentile, a distinguished professor of psychology at Iowa State University</span>
+                <span class="g-point">콤마 뒤 명사구가 앞 고유명사와 동격. ▶출제: 동격 명사구 vs. 관계절 구분</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">③~⑤ 문장 (번호 지문 포함)</div>
+          <div class="sentence-body">
+            <div class="eng-box">① "If there isn't a game available on your device, you're not going to get addicted to it." ② Likewise, no matter how far you are from games, resisting the temptation is never easy. ③ With games "more available and ubiquitous on every screen," compulsive playing is likely to continue to grow.</div>
+            <div class="slash-line">① 기기에 게임이 없다면 중독되지 않을 것이다. ② 마찬가지로, 아무리 게임에서 멀리 있더라도, 유혹에 저항하는 것은 결코 쉽지 않다. ③ 게임이 모든 화면에서 더 이용 가능하고 어디서나 있게 되면서, 강박적 게임 플레이는 계속 증가할 것 같다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【no matter how + 형용사 (양보)】</span>
+                <span class="g-example">no matter how far you are from games</span>
+                <span class="g-point">= however far you are. ▶출제: no matter how + 형용사/부사 어순. however far와의 교체</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【동명사 주어 (단수 취급)】</span>
+                <span class="g-example">resisting the temptation is never easy</span>
+                <span class="g-point">동명사구가 주어 → 단수 동사 is. ▶출제: 동명사 주어 + 단수 동사 수 일치</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【be likely to + 동사원형】</span>
+                <span class="g-example">is likely to continue to grow</span>
+                <span class="g-point">'~할 것 같다'. likely는 형용사. ▶출제: be likely to-V vs. be unlikely to-V 의미 구분</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">④ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">Indeed, transforming gaming into a ubiquitous presence, an obsession and "addiction" for everyone, has been the gaming industry's stated goal for the last decade.</div>
+            <div class="slash-line">실제로, / 게임을 어디서나 존재하는 것으로 / 모두를 위한 강박과 '중독'으로 / 변화시키는 것이 / 지난 10년간 / 게임 산업의 공식적인 목표였다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【동명사 주어 (긴 주어)】</span>
+                <span class="g-example">transforming gaming into a ubiquitous presence … has been</span>
+                <span class="g-point">동명사구가 주어 → has been(단수). ▶출제: 동명사 주어의 수 일치 — 복잡한 삽입구가 있어도 동사는 단수</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">⑤ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">The idea has been to expand markets beyond small reserves of enthusiastic gamers into the entertainment mainstream — to "sell to more people rather than sell more and more to less people."</div>
+            <div class="slash-line">그 아이디어는 / 시장을 확장하는 것이었다 / 열성적인 게이머들의 소규모 집단을 넘어서 / 엔터테인먼트 주류로 — '더 적은 사람들에게 더 많이 파는 것보다 더 많은 사람들에게 파는 것'.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【주격 보어 to부정사】</span>
+                <span class="g-example">The idea has been to expand markets</span>
+                <span class="g-point">주어 + be동사 + to부정사(주격 보어). ▶출제: 주격 보어 to-V vs. 동명사 구분</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【A rather than B (비교)】</span>
+                <span class="g-example">sell to more people rather than sell more and more to less people</span>
+                <span class="g-point">rather than 양쪽에 병렬 동사원형. ▶출제: rather than 병렬 구조 형태 일치</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="p2-grammar" class="tab-panel">
+        <div class="section-title"><span class="sec-num">②</span> 문법 총정리</div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">1</div><div class="gs-title">현재완료 수동태 have been p.p.</div></div>
+          <div class="gs-body"><span class="gs-evidence">has only been strengthened by improvements (①문장)</span><span class="gs-evidence">has been the gaming industry's stated goal (④문장)</span><div class="gs-point">▶출제: 현재완료(have p.p.) + 수동(be p.p.) = have been p.p. 형태 확인. 능동/수동 혼동 주의.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">2</div><div class="gs-title">동명사 주어 + 단수 동사</div></div>
+          <div class="gs-body"><span class="gs-evidence">resisting the temptation is never easy (②문장)</span><span class="gs-evidence">transforming gaming … has been the … goal (④문장)</span><div class="gs-point">▶출제: 동명사 주어는 반드시 단수 취급. 긴 동명사구에 수식어 삽입 시 동사 형태 혼동 빈발.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">3</div><div class="gs-title">no matter how + 형용사/부사 (양보)</div></div>
+          <div class="gs-body"><span class="gs-evidence">no matter how far you are from games (②문장)</span><div class="gs-point">▶출제: no matter how = however. 형용사/부사가 바로 뒤에 와야 함. no matter what(= whatever)과 형태 구별.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">4</div><div class="gs-title">동격 명사구 (콤마 삽입)</div></div>
+          <div class="gs-body"><span class="gs-evidence">Douglas Gentile, a distinguished professor of psychology at Iowa State University (②문장)</span><div class="gs-point">▶출제: 콤마 뒤 명사구 = 동격. 관계절(who is a professor)로 바꿔 쓸 수 있음.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">5</div><div class="gs-title">rather than 병렬 구조</div></div>
+          <div class="gs-body"><span class="gs-evidence">sell to more people rather than sell more and more to less people (⑤문장)</span><div class="gs-point">▶출제: rather than 양쪽 동일 형태(동사원형) 유지. rather than 앞 구조에 따라 뒤도 동일 품사·형태.</div></div>
+        </div>
+      </div>
+
+      <div id="p2-translation" class="tab-panel">
+        <div class="section-title"><span class="sec-num">③</span> 전문 해석</div>
+        <div class="translation-box">
+          게임의 중독적 끌림은 게임의 그래픽, 음질, 사실감, 더 빠른 다운로드, 그리고 모바일 기기를 통한 언제 어디서나의 이용 가능성의 향상에 의해 더욱 강화되어 왔다. 의심할 여지 없이, 아이오와 주립대의 심리학 저명 교수인 더글라스 젠타일에 따르면, 접근성은 중독의 모든 형태에서 핵심 요인이다. "기기에 게임이 없으면 그것에 중독되지 않을 것이다"라고 그는 인터뷰에서 말했다. 마찬가지로, 게임에서 아무리 멀리 있더라도, 유혹에 저항하는 것은 결코 쉽지 않다. 게임이 주변의 모든 화면에서 '더 이용 가능하고 어디서나 존재하게' 되면서, 강박적 게임 플레이는 계속 증가할 것 같다. 실제로, 게임을 모두를 위한 강박과 '중독'인 어디서나 존재하는 것으로 변화시키는 것이 지난 10년간 게임 산업의 공식적인 목표였다. 그 아이디어는 열성적인 게이머들의 소규모 집단을 넘어서 시장을 엔터테인먼트 주류로 확장하는 것이었다 — 닌텐도 임원 캐미 던어웨이가 설명했듯이, '더 적은 사람들에게 더 많이 파는 것보다 더 많은 사람들에게 파는 것'이다.
+        </div>
+      </div>
+
+      <div id="p2-theme" class="tab-panel">
+        <div class="section-title"><span class="sec-num">④</span> 주제 · 요지 · 구조 분석</div>
+        <div class="theme-grid">
+          <div class="theme-card"><h4>주제</h4><p>게임 중독의 심화와 게임 산업의 접근성 확대 전략</p></div>
+          <div class="theme-card"><h4>요지</h4><p>접근성 향상이 게임 중독의 핵심 요인이며, 게임 산업은 의도적으로 시장을 주류 대중으로 확장하려 한다.</p></div>
+          <div class="theme-card"><h4>핵심어</h4><p>availability / addiction / ubiquitous / compulsive playing / entertainment mainstream</p></div>
+          <div class="theme-card"><h4>어조</h4><p>분석적·비판적. 전문가 인용과 산업 인용을 통해 주장을 뒷받침.</p></div>
+        </div>
+        <div class="structure-flow">
+          <h4>글의 구조</h4>
+          <div class="flow-steps">
+            <div class="flow-step"><div class="flow-step-label">현상</div><div class="flow-step-text">기술 발전으로<br>게임 중독 심화<br>(①)</div></div>
+            <div class="flow-step"><div class="flow-step-label">원인 분석</div><div class="flow-step-text">접근성 = 중독<br>핵심 요인<br>(②③)</div></div>
+            <div class="flow-step"><div class="flow-step-label">전망</div><div class="flow-step-text">강박적 게임<br>지속 증가 예측<br>(④)</div></div>
+            <div class="flow-step"><div class="flow-step-label">산업 전략</div><div class="flow-step-text">주류 시장<br>확장 의도 폭로<br>(⑤)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p2-questions" class="tab-panel">
+        <div class="section-title"><span class="sec-num">⑤</span> 변형문제</div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q1</span><span class="q-type">주제 추론</span></div>
+          <div class="q-text">다음 글의 주제로 가장 적절한 것은?</div>
+          <ul class="choices" data-qid="p2q1">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> the positive effects of mobile technology on entertainment<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">②</span> how availability drives gaming addiction and industry expansion<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> the psychological profile of compulsive gamers<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> the role of graphics quality in game popularity<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> ethical concerns about the gaming industry's marketing<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p2q1-result"></div>
+          <button class="quiz-reset-btn" id="p2q1-reset" onclick="resetQuiz('p2q1')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q2</span><span class="q-type">빈칸 추론</span></div>
+          <div class="q-text">다음 글의 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+          <div class="q-passage-box">Undoubtedly, ________ is a key factor in all forms of addiction. "If there isn't a game available on your device, you're not going to get addicted to it." With games more available on every screen, compulsive playing is likely to continue to grow.</div>
+          <ul class="choices" data-qid="p2q2">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> social pressure<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> graphic quality<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">③</span> availability<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> peer influence<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> emotional vulnerability<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p2q2-result"></div>
+          <button class="quiz-reset-btn" id="p2q2-reset" onclick="resetQuiz('p2q2')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q3</span><span class="q-type">어법 오류</span></div>
+          <div class="q-text">다음 글의 밑줄 친 부분 중 어법상 틀린 것은?</div>
+          <div class="q-passage-box">The addictive pull of gaming ①<u>has only been strengthened</u> by improvements. ②<u>Resisting</u> the temptation is never easy, no matter ③<u>how far</u> you are from games. ④<u>Transform</u> gaming into a ubiquitous presence has been the industry's stated goal. The idea has been to expand markets ⑤<u>beyond</u> small reserves of enthusiastic gamers.</div>
+          <ul class="choices" data-qid="p2q3">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> has only been strengthened<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> Resisting<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> how far<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">④</span> Transform → Transforming (동명사 주어 자리)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> beyond<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p2q3-result"></div>
+          <button class="quiz-reset-btn" id="p2q3-reset" onclick="resetQuiz('p2q3')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q4</span><span class="q-type">내용 불일치</span></div>
+          <div class="q-text">다음 글의 내용과 일치하지 않는 것은?</div>
+          <ul class="choices" data-qid="p2q4">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> 모바일 기기는 게임의 이용 가능성을 높였다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> 더글라스 젠타일은 접근성이 중독의 핵심 요인이라고 말했다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">③</span> 게임에서 멀리 있으면 유혹에 쉽게 저항할 수 있다고 주장한다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> 게임 산업은 의도적으로 주류 대중을 대상으로 시장을 확장해 왔다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> 닌텐도 임원이 시장 확장 전략을 직접 표현한 말이 인용되었다.<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p2q4-result"></div>
+          <button class="quiz-reset-btn" id="p2q4-reset" onclick="resetQuiz('p2q4')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q5</span><span class="q-type">글의 순서</span></div>
+          <div class="q-text">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+          <div class="q-passage-box">The addictive pull of gaming has only been strengthened by improvements in games' graphics, audio quality, realism, speedier downloads, and all-the-time-everywhere availability through mobile devices.<br><br>(A) Indeed, transforming gaming into a ubiquitous presence has been the gaming industry's stated goal for the last decade. The idea has been to expand markets into the entertainment mainstream.<br><br>(B) Undoubtedly, availability is a key factor in all forms of addiction. "If there isn't a game available on your device, you're not going to get addicted to it."<br><br>(C) Likewise, no matter how far you are from games, resisting the temptation is never easy. With games more available on every screen, compulsive playing is likely to continue to grow.</div>
+          <ul class="choices" data-qid="p2q5">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> (A) - (B) - (C)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> (A) - (C) - (B)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> (B) - (A) - (C)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">④</span> (B) - (C) - (A)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> (C) - (B) - (A)<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p2q5-result"></div>
+          <button class="quiz-reset-btn" id="p2q5-reset" onclick="resetQuiz('p2q5')">↺ 다시 풀기</button>
+        </div>
+      </div>
+
+      <div id="p2-essay" class="tab-panel">
+        <div class="section-title"><span class="sec-num">⑥</span> 서술형 문제 <span class="no-answer-tag">모범답안 별도</span></div>
+        <div class="essay-block">
+          <div class="q-header"><span class="q-num">서술형 1</span><span class="q-type">빈칸 요약 완성</span></div>
+          <div class="essay-cond">【조건】 (A) 1단어, (B) 2단어. 본문에서 찾아 알맞은 형태로 쓸 것.</div>
+          <div class="q-passage-box">The key to gaming addiction is (A) ________, which has been intentionally expanded by the gaming industry to reach the (B) ________ beyond dedicated gamers.</div>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div></div>
+        </div>
+        <div class="essay-block">
+          <div class="q-header"><span class="q-num">서술형 2</span><span class="q-type">영어로 서술</span></div>
+          <div class="essay-cond">【조건】 본문의 내용을 바탕으로 영어로 서술할 것. 반드시 "availability"를 포함할 것. 10단어 이상.</div>
+          <div class="q-text">더글라스 젠타일의 주장을 바탕으로, 게임 중독의 가장 핵심적인 조건을 영어로 설명하시오.</div>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+        </div>
+      </div>
+
+      <div id="p2-answers" class="tab-panel">
+        <div class="section-title"><span class="sec-num">✦</span> 정답 및 해설</div>
+        <div class="answer-key-section">
+          <h3>변형문제 정답</h3>
+          <table class="answer-table">
+            <tr><th>문항</th><th>정답</th><th>해설</th></tr>
+            <tr><td>Q1</td><td>②</td><td>접근성이 게임 중독의 핵심 원인이고, 산업이 그것을 의도적으로 확장해 왔다는 내용이 핵심.</td></tr>
+            <tr><td>Q2</td><td>③</td><td>앞 뒤 문맥 모두 '기기에 있어야 중독된다' / '모든 화면에 이용 가능'이므로 availability.</td></tr>
+            <tr><td>Q3</td><td>④</td><td>동명사 주어 자리: Transform → Transforming. 동사원형은 주어 불가.</td></tr>
+            <tr><td>Q4</td><td>③</td><td>"no matter how far you are from games, resisting the temptation is never easy" — 멀리 있어도 쉽지 않다고 했으므로 ③은 불일치.</td></tr>
+            <tr><td>Q5</td><td>④</td><td>(B) 접근성 = 중독 핵심 (전문가 인용) / (C) 강박 게임 지속 증가 전망 / (A) 산업의 의도적 전략.</td></tr>
+          </table>
+        </div>
+        <div class="answer-key-section">
+          <h3>서술형 모범답안</h3>
+          <div class="model-answer-box"><div class="ma-label">서술형 1</div><p>(A) availability<br>(B) entertainment mainstream</p></div>
+          <div class="model-answer-box" style="margin-top:12px"><div class="ma-label">서술형 2</div><p>According to Gentile, availability is the key condition: without a game being available on your device, you cannot get addicted to it.</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- END PASSAGE 2 -->
+
+    <!-- ===== PASSAGE 3: 수학의 예측과 제어 ===== -->
+    <div id="passage-3" class="passage-content" style="display:none">
+      <div id="p3-analysis" class="tab-panel active">
+        <div class="section-title"><span class="sec-num">①</span> 문장 분석</div>
+
+        <div class="full-passage-box">
+          <div class="full-passage-label">전체 지문 · A-67</div>
+          <div class="full-passage-text">One function of mathematics is prediction. By understanding the motion of heavenly bodies, astronomers could predict lunar and solar eclipses, the return of comets, and the location of asteroids that had passed behind the Sun, out of observational contact. However, the role of mathematics goes beyond mere prediction. Once you understand how a system works, you don't have to remain a passive observer. You can attempt to control the system, to make it do what you want. Examples of control systems range from the thermostat on a boiler, which keeps it at a fixed temperature, to traffic light control systems. The use of electronic pacemakers to help people with heart disease is another example of control. Without a sophisticated mathematical control system, the space shuttle would fly like a brick, for no human pilot can respond quickly enough to correct its inherent instabilities. It's best not to be too ambitious, though: weather control, for example, is in its infancy — we can't make rain with any great success, even when there are rain clouds about.</div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">① 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">One function of mathematics is prediction.</div>
+            <div class="slash-line">수학의 한 가지 기능은 / 예측이다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【주격 보어 명사 (2형식)】</span>
+                <span class="g-example">One function of mathematics is prediction</span>
+                <span class="g-point">주어 + be + 명사 보어. ▶출제: 2형식 동사의 보어 형태 (명사/형용사) 구분</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">② 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">By understanding the motion of heavenly bodies, astronomers could predict lunar and solar eclipses, the return of comets, and the location of asteroids that had passed behind the Sun, out of observational contact.</div>
+            <div class="slash-line">천체의 운동을 이해함으로써 / 천문학자들은 예측할 수 있었다 / 월식과 일식, 혜성의 귀환, 그리고 / 관측 가능 범위를 벗어나 태양 뒤로 지나간 / 소행성들의 위치를.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【분사구문 By understanding (수단)】</span>
+                <span class="g-example">By understanding the motion of heavenly bodies</span>
+                <span class="g-point">전치사 by + 동명사 = '~함으로써'. 수단·방법. ▶출제: by -ing vs. with + 명사 구별</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【관계대명사절 that + 과거완료】</span>
+                <span class="g-example">asteroids that had passed behind the Sun</span>
+                <span class="g-point">선행사 asteroids를 수식, 주절보다 먼저 일어난 사건에 과거완료(had p.p.). ▶출제: 과거완료 시제 및 대과거 용법</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">③ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">However, the role of mathematics goes beyond mere prediction.</div>
+            <div class="slash-line">그러나 / 수학의 역할은 / 단순한 예측을 넘어선다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【go beyond + 명사 (전치사구)】</span>
+                <span class="g-example">goes beyond mere prediction</span>
+                <span class="g-point">'~을 넘어서다'. beyond는 전치사. ▶출제: beyond + 명사(구) — beyond to-V 불가, beyond + 동명사 가능</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">④ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">Once you understand how a system works, you don't have to remain a passive observer.</div>
+            <div class="slash-line">일단 시스템이 어떻게 작동하는지 이해하면 / 당신은 수동적인 관찰자로 남을 필요가 없다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【Once (시간 접속사) — 조건·시간】</span>
+                <span class="g-example">Once you understand how a system works</span>
+                <span class="g-point">'일단 ~하면'. 조건+시간 복합 의미. ▶출제: once 부사절에서 현재 시제로 미래 표현</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【간접의문문 how a system works】</span>
+                <span class="g-example">understand how a system works</span>
+                <span class="g-point">how + 주어 + 동사 (평서문 어순). ▶출제: 간접의문문 어순 — how does a system work → how a system works</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">⑤ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">Without a sophisticated mathematical control system, the space shuttle would fly like a brick, for no human pilot can respond quickly enough to correct its inherent instabilities.</div>
+            <div class="slash-line">정교한 수학적 제어 시스템 없이는 / 우주왕복선은 돌처럼 날 것이다 / 왜냐하면 어떤 인간 조종사도 / 내재적 불안정성을 수정하기에 충분히 빠르게 반응할 수 없기 때문에.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【Without + 명사 — 가정법 과거 조건】</span>
+                <span class="g-example">Without a sophisticated mathematical control system, the space shuttle would fly like a brick</span>
+                <span class="g-point">Without = If it were not for. 가정법 과거 조건. ▶출제: Without / But for / Were it not for 교체 문제</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【for — 이유 접속사 (문어체)】</span>
+                <span class="g-example">for no human pilot can respond quickly enough</span>
+                <span class="g-point">for = because (문어체). 접속사로 절을 연결. ▶출제: for(접속사) vs. for(전치사) 구분</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">⑥ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">It's best not to be too ambitious, though: weather control, for example, is in its infancy — we can't make rain with any great success, even when there are rain clouds about.</div>
+            <div class="slash-line">그러나 너무 야심차지 않는 것이 가장 좋다: / 예를 들어, 날씨 제어는 / 아직 초기 단계에 있다 — / 우리는 큰 성공으로 비를 만들 수 없다 / 비구름이 있을 때조차도.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【가주어 It ~ to부정사】</span>
+                <span class="g-example">It's best not to be too ambitious</span>
+                <span class="g-point">It(가주어) + be + 형용사 + to-V(진주어). 부정은 not to-V. ▶출제: 가주어 It / 진주어 to-V 형태 확인</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【in its infancy — 관용 표현】</span>
+                <span class="g-example">weather control is in its infancy</span>
+                <span class="g-point">'아직 초기 단계이다'. ▶출제: 관용 표현 의미 추론 — infancy(유아기) → 초기 단계의 비유</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="p3-grammar" class="tab-panel">
+        <div class="section-title"><span class="sec-num">②</span> 문법 총정리</div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">1</div><div class="gs-title">전치사 by + 동명사 (수단)</div></div>
+          <div class="gs-body"><span class="gs-evidence">By understanding the motion of heavenly bodies, astronomers could predict (②문장)</span><div class="gs-point">▶출제: by + 동명사 = '~함으로써' 수단 표현. by + 명사 vs. by + 동명사 형태 구별.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">2</div><div class="gs-title">과거완료 (대과거) had p.p.</div></div>
+          <div class="gs-body"><span class="gs-evidence">asteroids that had passed behind the Sun (②문장)</span><div class="gs-point">▶출제: 주절(could predict)보다 먼저 일어난 사건에 과거완료. had passed → 이미 사라진 상태 강조.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">3</div><div class="gs-title">간접의문문 어순 (의문사 + 주어 + 동사)</div></div>
+          <div class="gs-body"><span class="gs-evidence">understand how a system works (④문장)</span><div class="gs-point">▶출제: 간접의문문 = 의문사 + 주어 + 동사(평서문 어순). how does it work → how it works.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">4</div><div class="gs-title">Without + 명사 = 가정법 조건 (If it were not for)</div></div>
+          <div class="gs-body"><span class="gs-evidence">Without a sophisticated mathematical control system, the space shuttle would fly like a brick (⑤문장)</span><div class="gs-point">▶출제: Without = If it were not for = But for. 가정법 과거 조건절 대용. 주절에 would + 동사원형.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">5</div><div class="gs-title">가주어 It ~ to부정사 (진주어)</div></div>
+          <div class="gs-body"><span class="gs-evidence">It's best not to be too ambitious (⑥문장)</span><div class="gs-point">▶출제: It(가주어) + be + 형용사 + to-V(진주어). 부정 to-V = not to-V (to not-V 불가).</div></div>
+        </div>
+      </div>
+
+      <div id="p3-translation" class="tab-panel">
+        <div class="section-title"><span class="sec-num">③</span> 전문 해석</div>
+        <div class="translation-box">
+          수학의 한 가지 기능은 예측이다. 천체의 운동을 이해함으로써, 천문학자들은 월식과 일식, 혜성의 귀환, 그리고 관측 가능 범위를 벗어나 태양 뒤로 지나간 소행성들의 위치를 예측할 수 있었다. 그러나 수학의 역할은 단순한 예측을 넘어선다. 일단 시스템이 어떻게 작동하는지 이해하면, 당신은 수동적인 관찰자로 남을 필요가 없다. 당신은 시스템을 제어하여 원하는 대로 작동하도록 시도할 수 있다. 보일러의 온도를 일정하게 유지하는 온도조절기에서 교통 신호 제어 시스템에 이르기까지, 제어 시스템의 예는 다양하다. 심장 질환을 가진 사람들을 돕기 위한 전자 심박조율기의 사용도 제어의 또 다른 예이다. 정교한 수학적 제어 시스템 없이는, 우주왕복선은 돌처럼 날 것이다. 왜냐하면 어떤 인간 조종사도 내재적 불안정성을 수정하기에 충분히 빠르게 반응할 수 없기 때문이다. 그러나 너무 야심차지 않는 것이 가장 좋다. 예를 들어, 날씨 제어는 아직 초기 단계에 있어서 비구름이 있을 때조차 큰 성공으로 비를 만들 수가 없다.
+        </div>
+      </div>
+
+      <div id="p3-theme" class="tab-panel">
+        <div class="section-title"><span class="sec-num">④</span> 주제 · 요지 · 구조 분석</div>
+        <div class="theme-grid">
+          <div class="theme-card"><h4>주제</h4><p>수학의 예측 기능을 넘어선 제어 기능과 그 한계</p></div>
+          <div class="theme-card"><h4>요지</h4><p>수학은 단순한 예측을 넘어 시스템 제어를 가능하게 하지만, 날씨 제어처럼 아직 한계가 있는 영역도 존재한다.</p></div>
+          <div class="theme-card"><h4>핵심어</h4><p>prediction / control system / beyond mere prediction / in its infancy</p></div>
+          <div class="theme-card"><h4>어조</h4><p>설명적·균형적. 수학의 가능성을 인정하면서도 과도한 낙관에 경계를 제시.</p></div>
+        </div>
+        <div class="structure-flow">
+          <h4>글의 구조</h4>
+          <div class="flow-steps">
+            <div class="flow-step"><div class="flow-step-label">도입</div><div class="flow-step-text">수학의<br>예측 기능<br>(①②)</div></div>
+            <div class="flow-step"><div class="flow-step-label">전환</div><div class="flow-step-text">예측을 넘어선<br>제어 기능<br>(③④)</div></div>
+            <div class="flow-step"><div class="flow-step-label">사례</div><div class="flow-step-text">다양한<br>제어 시스템<br>(⑤)</div></div>
+            <div class="flow-step"><div class="flow-step-label">한계</div><div class="flow-step-text">날씨 제어 =<br>초기 단계<br>(⑥)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p3-questions" class="tab-panel">
+        <div class="section-title"><span class="sec-num">⑤</span> 변형문제</div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q1</span><span class="q-type">주제 추론</span></div>
+          <div class="q-text">다음 글의 주제로 가장 적절한 것은?</div>
+          <ul class="choices" data-qid="p3q1">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> the history of astronomical discoveries using mathematics<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">②</span> mathematics as a tool for both prediction and system control<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> the dangers of relying too heavily on technology<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> why weather control remains an unsolvable problem<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> the role of human pilots in modern aviation<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p3q1-result"></div>
+          <button class="quiz-reset-btn" id="p3q1-reset" onclick="resetQuiz('p3q1')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q2</span><span class="q-type">빈칸 추론</span></div>
+          <div class="q-text">다음 글의 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+          <div class="q-passage-box">However, the role of mathematics goes beyond mere prediction. Once you understand how a system works, you can attempt to ________ it, to make it do what you want.</div>
+          <ul class="choices" data-qid="p3q2">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> predict<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> observe<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">③</span> control<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> simplify<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> replace<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p3q2-result"></div>
+          <button class="quiz-reset-btn" id="p3q2-reset" onclick="resetQuiz('p3q2')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q3</span><span class="q-type">어법 오류</span></div>
+          <div class="q-text">다음 글의 밑줄 친 부분 중 어법상 틀린 것은?</div>
+          <div class="q-passage-box">①<u>By understanding</u> the motion of heavenly bodies, astronomers could predict the location of asteroids ②<u>that had passed</u> behind the Sun. Once you understand ③<u>how a system works</u>, you don't have to remain a passive observer. Without a sophisticated control system, the space shuttle ④<u>would fly</u> like a brick. It's best ⑤<u>to not be</u> too ambitious.</div>
+          <ul class="choices" data-qid="p3q3">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> By understanding<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> that had passed<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> how a system works<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> would fly<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">⑤</span> to not be → not to be (부정 to부정사 어순)<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p3q3-result"></div>
+          <button class="quiz-reset-btn" id="p3q3-reset" onclick="resetQuiz('p3q3')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q4</span><span class="q-type">내용 불일치</span></div>
+          <div class="q-text">다음 글의 내용과 일치하지 않는 것은?</div>
+          <ul class="choices" data-qid="p3q4">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> 천문학자들은 수학으로 혜성의 귀환을 예측할 수 있었다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> 전자 심박조율기는 수학적 제어 시스템의 한 예이다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">③</span> 우주왕복선은 정교한 수학적 제어 시스템 없이도 안정적으로 비행할 수 있다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> 날씨 제어 기술은 아직 초기 단계에 있다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> 수학의 역할은 단순한 예측을 넘어선다고 언급된다.<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p3q4-result"></div>
+          <button class="quiz-reset-btn" id="p3q4-reset" onclick="resetQuiz('p3q4')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q5</span><span class="q-type">글의 순서</span></div>
+          <div class="q-text">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+          <div class="q-passage-box">One function of mathematics is prediction. By understanding the motion of heavenly bodies, astronomers could predict lunar and solar eclipses, the return of comets, and the location of asteroids.<br><br>(A) Examples of control systems range from the thermostat on a boiler to traffic light control systems. Without a sophisticated mathematical control system, the space shuttle would fly like a brick.<br><br>(B) However, the role of mathematics goes beyond mere prediction. Once you understand how a system works, you don't have to remain a passive observer.<br><br>(C) It's best not to be too ambitious, though: weather control is in its infancy — we can't make rain with any great success, even when there are rain clouds about.</div>
+          <ul class="choices" data-qid="p3q5">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> (A) - (B) - (C)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> (A) - (C) - (B)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">③</span> (B) - (A) - (C)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> (B) - (C) - (A)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> (C) - (A) - (B)<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p3q5-result"></div>
+          <button class="quiz-reset-btn" id="p3q5-reset" onclick="resetQuiz('p3q5')">↺ 다시 풀기</button>
+        </div>
+      </div>
+
+      <div id="p3-essay" class="tab-panel">
+        <div class="section-title"><span class="sec-num">⑥</span> 서술형 문제 <span class="no-answer-tag">모범답안 별도</span></div>
+        <div class="essay-block">
+          <div class="q-header"><span class="q-num">서술형 1</span><span class="q-type">빈칸 요약 완성</span></div>
+          <div class="essay-cond">【조건】 (A) 1단어, (B) 2단어. 본문에서 찾아 알맞은 형태로 쓸 것.</div>
+          <div class="q-passage-box">Mathematics enables not only (A) ________ of natural phenomena but also active (B) ________ of complex systems, though some areas like weather remain in early stages.</div>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div></div>
+        </div>
+        <div class="essay-block">
+          <div class="q-header"><span class="q-num">서술형 2</span><span class="q-type">우리말로 서술</span></div>
+          <div class="essay-cond">【조건】 본문의 내용을 바탕으로 우리말로 서술할 것. 50자 이내.</div>
+          <div class="q-text">우주왕복선에 수학적 제어 시스템이 반드시 필요한 이유를 본문에서 찾아 서술하시오.</div>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+        </div>
+      </div>
+
+      <div id="p3-answers" class="tab-panel">
+        <div class="section-title"><span class="sec-num">✦</span> 정답 및 해설</div>
+        <div class="answer-key-section">
+          <h3>변형문제 정답</h3>
+          <table class="answer-table">
+            <tr><th>문항</th><th>정답</th><th>해설</th></tr>
+            <tr><td>Q1</td><td>②</td><td>수학의 예측 기능 소개 후 제어 기능으로 확장, 한계도 언급하는 균형 잡힌 내용.</td></tr>
+            <tr><td>Q2</td><td>③</td><td>바로 뒤 "to make it do what you want"가 control의 의미를 구체화.</td></tr>
+            <tr><td>Q3</td><td>⑤</td><td>to부정사 부정: not to-V (to not-V는 비문). "not to be"가 정확한 형태.</td></tr>
+            <tr><td>Q4</td><td>③</td><td>"Without a sophisticated mathematical control system, the space shuttle would fly like a brick" → 제어 시스템 없으면 안정 불가. ③은 불일치.</td></tr>
+            <tr><td>Q5</td><td>③</td><td>(B) 수학의 역할 확장(예측→제어) 전환 / (A) 제어 시스템 구체 사례 / (C) 한계 제시(날씨 제어).</td></tr>
+          </table>
+        </div>
+        <div class="answer-key-section">
+          <h3>서술형 모범답안</h3>
+          <div class="model-answer-box"><div class="ma-label">서술형 1</div><p>(A) prediction<br>(B) control / system control</p></div>
+          <div class="model-answer-box" style="margin-top:12px"><div class="ma-label">서술형 2</div><p>인간 조종사가 우주왕복선의 내재적 불안정성을 수정하기에 충분히 빠르게 반응할 수 없기 때문이다.</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- END PASSAGE 3 -->
+
+    <!-- ===== PASSAGE 4: 현재에 존재하는 자유 ===== -->
+    <div id="passage-4" class="passage-content" style="display:none">
+      <div id="p4-analysis" class="tab-panel active">
+        <div class="section-title"><span class="sec-num">①</span> 문장 분석</div>
+
+        <div class="full-passage-box">
+          <div class="full-passage-label">전체 지문 · A-68</div>
+          <div class="full-passage-text">You may find it hard to accept that time is the cause of your suffering or adversity. You believe they are caused by specific situations in your life, and seen from a conventional viewpoint, this is true. But until you have confronted the basic problem-making malfunction of the mind — its attachment to past and future and denial of the Now — adversities are actually interchangeable. Even if all your problems or perceived causes of suffering or unhappiness were miraculously removed for you today, if you had not become more present or more conscious, you would soon discover yourself with a similar set of problems or causes of suffering, like a dark cloud that follows you wherever you go. Ultimately, there is only one problem, and it lies at the core of our mental processes: the time-bound mind itself. There is no answer in time. You cannot be free in the future. Presence is the key to freedom, so you can only be free now. It is natural to believe that suffering is caused by helplessness in certain circumstances, but in reality, the fundamental source of unhappiness is a failure to live in the present.</div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">① 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">You may find it hard to accept that time is the cause of your suffering or adversity.</div>
+            <div class="slash-line">당신은 / 받아들이기 어렵다고 느낄 수도 있다 / 시간이 당신의 고통이나 역경의 원인이라는 것을.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【가목적어 it — 5형식 find + it + 형용사 + that절】</span>
+                <span class="g-example">find it hard to accept that time is the cause</span>
+                <span class="g-point">find + it(가목적어) + 형용사 + to-V 또는 that절(진목적어). ▶출제: find/think/make + it + 형용사 + that절 5형식 구조</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【동격 that절】</span>
+                <span class="g-example">that time is the cause of your suffering</span>
+                <span class="g-point">accept의 목적어 역할을 하는 that절. ▶출제: 명사절 접속사 that의 기능 (목적어 vs. 동격)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">② 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">But until you have confronted the basic problem-making malfunction of the mind — its attachment to past and future and denial of the Now — adversities are actually interchangeable.</div>
+            <div class="slash-line">그러나 당신이 / 마음의 근본적인 문제를 일으키는 오작동에 맞서지 않는 한 — / 과거와 미래에 대한 집착과 현재의 부정 — / 역경은 실제로 서로 바꿀 수 있는 것이다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【until + 현재완료 (시간 부사절)】</span>
+                <span class="g-example">until you have confronted the basic problem-making malfunction</span>
+                <span class="g-point">until이 이끄는 시간 부사절에서 현재완료로 완료 상태 강조. ▶출제: 시간 부사절에서 현재완료/현재시제 사용 (미래 의미)</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【대시(—) 동격 삽입】</span>
+                <span class="g-example">— its attachment to past and future and denial of the Now —</span>
+                <span class="g-point">대시로 묶인 삽입구가 앞 명사를 동격으로 부연. ▶출제: 삽입구 제거 후 주절 구조 파악</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">③ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">Even if all your problems or perceived causes of suffering or unhappiness were miraculously removed for you today, if you had not become more present or more conscious, you would soon discover yourself with a similar set of problems.</div>
+            <div class="slash-line">설령 당신의 모든 문제나 고통의 인식된 원인들이 / 오늘 기적적으로 제거된다 하더라도 / 당신이 더 현재에 있거나 더 의식적이 되지 않았다면 / 당신은 곧 비슷한 문제들을 안고 있는 자신을 발견할 것이다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【가정법 과거 + 혼합 가정법】</span>
+                <span class="g-example">Even if … were miraculously removed … if you had not become … you would discover</span>
+                <span class="g-point">두 개의 조건절: Even if + 가정법 과거 / if + 가정법 과거완료. 주절은 would + 동사원형. ▶출제: 혼합 가정법 시제 및 would/could 선택</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【discover + 목적어 + 전치사구 (5형식)】</span>
+                <span class="g-example">discover yourself with a similar set of problems</span>
+                <span class="g-point">discover + 목적어(yourself) + 보어(with a similar set). ▶출제: 재귀대명사 yourself 사용 확인</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">④ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">Ultimately, there is only one problem, and it lies at the core of our mental processes: the time-bound mind itself.</div>
+            <div class="slash-line">궁극적으로 / 오직 하나의 문제만 있다 / 그것은 우리 정신 과정의 핵심에 있다 / 바로 시간에 묶인 마음 그 자체이다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【There is/are 구문 (존재)】</span>
+                <span class="g-example">there is only one problem</span>
+                <span class="g-point">존재를 나타내는 There is/are 구문. ▶출제: there 뒤 명사의 수에 동사 수 일치</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【콜론(:) 뒤 동격 명사】</span>
+                <span class="g-example">: the time-bound mind itself</span>
+                <span class="g-point">콜론 뒤 앞 내용의 구체화·동격. ▶출제: 콜론 뒤 명사구의 동격 기능 파악</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">⑤~⑦ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">There is no answer in time. You cannot be free in the future. Presence is the key to freedom, so you can only be free now.</div>
+            <div class="slash-line">시간 속에는 답이 없다. / 당신은 미래에 자유로울 수 없다. / 현재에 존재함이 자유의 열쇠이다 / 그러므로 당신은 오직 지금만 자유로울 수 있다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【A is the key to B — 관용 표현】</span>
+                <span class="g-example">Presence is the key to freedom</span>
+                <span class="g-point">'A가 B의 열쇠이다'. key to + 명사. ▶출제: key to + 명사 (to-V 불가) — 전치사 to 뒤 동명사/명사</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sentence-card">
+          <div class="sentence-num-bar">⑧ 문장</div>
+          <div class="sentence-body">
+            <div class="eng-box">It is natural to believe that suffering is caused by helplessness in certain circumstances, but in reality, the fundamental source of unhappiness is a failure to live in the present.</div>
+            <div class="slash-line">고통이 특정 상황에서의 무력감에 의해 야기된다고 / 믿는 것은 자연스럽다 / 그러나 실제로 / 불행의 근본적인 원인은 / 현재에 살지 못하는 것이다.</div>
+            <ul class="grammar-list">
+              <li class="grammar-item">
+                <span class="g-title">【가주어 It ~ to부정사 + that절】</span>
+                <span class="g-example">It is natural to believe that suffering is caused by helplessness</span>
+                <span class="g-point">It(가주어) + is + 형용사 + to-V(진주어). to believe의 목적어로 that절. ▶출제: 가주어-진주어 구조 확인</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【수동태 be caused by】</span>
+                <span class="g-example">suffering is caused by helplessness</span>
+                <span class="g-point">「be + p.p. + by + 행위자」. ▶출제: 능동/수동 전환 및 by 행위자 확인</span>
+              </li>
+              <li class="grammar-item">
+                <span class="g-title">【a failure to + 동사원형】</span>
+                <span class="g-example">a failure to live in the present</span>
+                <span class="g-point">failure + to-V = '~하지 못함'. ▶출제: 명사 + to-V 구조 (attempt/failure/ability + to-V)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="p4-grammar" class="tab-panel">
+        <div class="section-title"><span class="sec-num">②</span> 문법 총정리</div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">1</div><div class="gs-title">가목적어 it — find/think/make + it + 형용사 + that/to-V</div></div>
+          <div class="gs-body"><span class="gs-evidence">find it hard to accept that time is the cause (①문장)</span><div class="gs-point">▶출제: 가목적어 it 자리에 진목적어(that절/to-V) 직접 불가. find + it + adj + to-V/that절 패턴.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">2</div><div class="gs-title">가정법 과거 + 가정법 과거완료 (혼합 가정법)</div></div>
+          <div class="gs-body"><span class="gs-evidence">Even if … were miraculously removed … if you had not become … you would discover (③문장)</span><div class="gs-point">▶출제: 가정법 과거(were) + 과거완료(had not become) 혼합 사용. 주절은 would + 원형.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">3</div><div class="gs-title">가주어 It ~ to부정사 (진주어)</div></div>
+          <div class="gs-body"><span class="gs-evidence">It is natural to believe that suffering is caused (⑧문장)</span><div class="gs-point">▶출제: It + be + 형용사 + to-V + that절. 가주어-진주어 구조 확인 및 형용사 자리 보어 선택.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">4</div><div class="gs-title">until + 현재완료 (시간 부사절)</div></div>
+          <div class="gs-body"><span class="gs-evidence">until you have confronted the basic problem-making malfunction (②문장)</span><div class="gs-point">▶출제: 시간/조건 부사절에서 미래 대신 현재(완료) 사용. until you confront / until you have confronted 모두 가능.</div></div>
+        </div>
+        <div class="grammar-summary-item">
+          <div class="gs-header"><div class="gs-num">5</div><div class="gs-title">명사 + to-V 구조 (failure/key/attempt + to-V)</div></div>
+          <div class="gs-body"><span class="gs-evidence">Presence is the key to freedom (⑥문장)</span><span class="gs-evidence">a failure to live in the present (⑧문장)</span><div class="gs-point">▶출제: key to + 명사(전치사 to), failure to + 동사원형(to부정사). to의 품사 구별 문제로 자주 출제.</div></div>
+        </div>
+      </div>
+
+      <div id="p4-translation" class="tab-panel">
+        <div class="section-title"><span class="sec-num">③</span> 전문 해석</div>
+        <div class="translation-box">
+          시간이 당신의 고통이나 역경의 원인이라는 것을 받아들이기 어렵다고 느낄 수도 있다. 당신은 그것들이 삶의 특정한 상황들에 의해 야기된다고 믿으며, 통상적인 관점에서 보면 이것은 사실이다. 그러나 마음의 근본적인 문제를 일으키는 오작동 — 과거와 미래에 대한 집착과 현재의 부정 — 에 맞서지 않는 한, 역경들은 실제로 서로 바꿀 수 있는 것이다. 설령 당신의 모든 문제나 고통이나 불행의 인식된 원인들이 오늘 기적적으로 제거된다 하더라도, 당신이 더 현재에 있거나 더 의식적이 되지 않았다면, 당신은 곧 어디를 가든 따라다니는 먹구름처럼 비슷한 문제들을 안고 있는 자신을 발견할 것이다. 궁극적으로, 오직 하나의 문제만 있으며, 그것은 우리의 정신 과정의 핵심에 있다. 바로 시간에 묶인 마음 그 자체이다. 시간 속에는 답이 없다. 당신은 미래에 자유로울 수 없다. 현재에 존재함이 자유의 열쇠이므로, 당신은 오직 지금만 자유로울 수 있다. 고통이 특정 상황에서의 무력감에 의해 야기된다고 믿는 것은 자연스럽지만, 실제로 불행의 근본적인 원인은 현재에 살지 못하는 것이다.
+        </div>
+      </div>
+
+      <div id="p4-theme" class="tab-panel">
+        <div class="section-title"><span class="sec-num">④</span> 주제 · 요지 · 구조 분석</div>
+        <div class="theme-grid">
+          <div class="theme-card"><h4>주제</h4><p>고통의 근본 원인은 현재를 살지 못하는 시간에 묶인 마음에 있음</p></div>
+          <div class="theme-card"><h4>요지</h4><p>역경의 진정한 원인은 외부 상황이 아니라 과거와 미래에 집착하는 마음이며, 현재에 존재하는 것만이 자유의 길이다.</p></div>
+          <div class="theme-card"><h4>핵심어</h4><p>time-bound mind / the Now / Presence / failure to live in the present</p></div>
+          <div class="theme-card"><h4>어조</h4><p>철학적·설득적. 통념을 반박하고 현재 존재의 중요성을 역설.</p></div>
+        </div>
+        <div class="structure-flow">
+          <h4>글의 구조</h4>
+          <div class="flow-steps">
+            <div class="flow-step"><div class="flow-step-label">통념 제시</div><div class="flow-step-text">고통의 원인 =<br>외부 상황<br>(①②)</div></div>
+            <div class="flow-step"><div class="flow-step-label">반박</div><div class="flow-step-text">역경은<br>교체 가능<br>(③)</div></div>
+            <div class="flow-step"><div class="flow-step-label">핵심 주장</div><div class="flow-step-text">진짜 문제 =<br>시간에 묶인 마음<br>(④⑤)</div></div>
+            <div class="flow-step"><div class="flow-step-label">결론</div><div class="flow-step-text">현재 존재 =<br>자유의 열쇠<br>(⑥⑦⑧)</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p4-questions" class="tab-panel">
+        <div class="section-title"><span class="sec-num">⑤</span> 변형문제</div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q1</span><span class="q-type">주제 추론</span></div>
+          <div class="q-text">다음 글의 주제로 가장 적절한 것은?</div>
+          <ul class="choices" data-qid="p4q1">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> the role of external circumstances in causing human suffering<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> why accepting adversity leads to personal growth<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">③</span> the time-bound mind as the root source of suffering and the key role of presence<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> how to overcome traumatic experiences through future planning<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> the relationship between consciousness and physical health<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p4q1-result"></div>
+          <button class="quiz-reset-btn" id="p4q1-reset" onclick="resetQuiz('p4q1')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q2</span><span class="q-type">빈칸 추론</span></div>
+          <div class="q-text">다음 글의 빈칸에 들어갈 말로 가장 적절한 것은?</div>
+          <div class="q-passage-box">Ultimately, there is only one problem, and it lies at the core of our mental processes: ________. There is no answer in time. You cannot be free in the future. Presence is the key to freedom.</div>
+          <ul class="choices" data-qid="p4q2">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> the inability to learn from past mistakes<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">②</span> the time-bound mind itself<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> excessive attachment to other people<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> the denial of future possibilities<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> the fear of making decisions<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p4q2-result"></div>
+          <button class="quiz-reset-btn" id="p4q2-reset" onclick="resetQuiz('p4q2')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q3</span><span class="q-type">어법 오류</span></div>
+          <div class="q-text">다음 글의 밑줄 친 부분 중 어법상 틀린 것은?</div>
+          <div class="q-passage-box">You may find ①<u>it</u> hard to accept that time is the cause of your suffering. Even if all your problems ②<u>were</u> miraculously removed today, if you ③<u>had not become</u> more present, you would soon discover ④<u>you</u> with a similar set of problems. The fundamental source of unhappiness is a failure ⑤<u>to live</u> in the present.</div>
+          <ul class="choices" data-qid="p4q3">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> it<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> were<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> had not become<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">④</span> you → yourself (재귀대명사: 주어=목적어)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> to live<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p4q3-result"></div>
+          <button class="quiz-reset-btn" id="p4q3-reset" onclick="resetQuiz('p4q3')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q4</span><span class="q-type">내용 불일치</span></div>
+          <div class="q-text">다음 글의 내용과 일치하지 않는 것은?</div>
+          <ul class="choices" data-qid="p4q4">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> 필자는 시간이 고통의 원인이라는 관점이 직관에 반할 수 있다고 인정한다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> 문제의 근본 원인에 대처하지 않으면 역경은 계속 반복된다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">③</span> 필자는 모든 외부 문제가 제거되면 궁극적인 자유를 얻을 수 있다고 주장한다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">④</span> 현재에 존재하는 것이 자유의 핵심이라고 언급된다.<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> 불행의 근본적인 원인은 현재에 살지 못하는 것이다.<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p4q4-result"></div>
+          <button class="quiz-reset-btn" id="p4q4-reset" onclick="resetQuiz('p4q4')">↺ 다시 풀기</button>
+        </div>
+        <div class="question-block">
+          <div class="q-header"><span class="q-num">Q5</span><span class="q-type">글의 순서</span></div>
+          <div class="q-text">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+          <div class="q-passage-box">You may find it hard to accept that time is the cause of your suffering or adversity. You believe they are caused by specific situations in your life, and seen from a conventional viewpoint, this is true.<br><br>(A) Ultimately, there is only one problem at the core of our mental processes: the time-bound mind itself. Presence is the key to freedom, so you can only be free now.<br><br>(B) But until you have confronted the basic problem-making malfunction of the mind — its attachment to past and future and denial of the Now — adversities are actually interchangeable.<br><br>(C) Even if all your problems were miraculously removed today, if you had not become more present, you would soon discover yourself with a similar set of problems, like a dark cloud that follows you wherever you go.</div>
+          <ul class="choices" data-qid="p4q5">
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">①</span> (A) - (B) - (C)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">②</span> (A) - (C) - (B)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">③</span> (B) - (A) - (C)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="true"  onclick="handleChoice(this)"><span class="choice-num">④</span> (B) - (C) - (A)<span class="choice-feedback"></span></li>
+            <li class="choice-item" data-correct="false" onclick="handleChoice(this)"><span class="choice-num">⑤</span> (C) - (A) - (B)<span class="choice-feedback"></span></li>
+          </ul>
+          <div class="q-result" id="p4q5-result"></div>
+          <button class="quiz-reset-btn" id="p4q5-reset" onclick="resetQuiz('p4q5')">↺ 다시 풀기</button>
+        </div>
+      </div>
+
+      <div id="p4-essay" class="tab-panel">
+        <div class="section-title"><span class="sec-num">⑥</span> 서술형 문제 <span class="no-answer-tag">모범답안 별도</span></div>
+        <div class="essay-block">
+          <div class="q-header"><span class="q-num">서술형 1</span><span class="q-type">빈칸 요약 완성</span></div>
+          <div class="essay-cond">【조건】 (A) 2단어, (B) 1단어. 본문에서 찾아 알맞은 형태로 쓸 것.</div>
+          <div class="q-passage-box">The root cause of unhappiness is not external situations but the (A) ________ of the mind. Only by living in the (B) ________ can a person find true freedom.</div>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div></div>
+        </div>
+        <div class="essay-block">
+          <div class="q-header"><span class="q-num">서술형 2</span><span class="q-type">영어로 서술</span></div>
+          <div class="essay-cond">【조건】 본문 내용을 바탕으로 영어로 서술할 것. "even if"와 "present"를 반드시 포함할 것. 15단어 이상.</div>
+          <div class="q-text">필자에 따르면, 외부 문제가 모두 해결되어도 불행이 반복되는 이유를 영어로 서술하시오.</div>
+          <div class="answer-lines"><div class="answer-line"></div><div class="answer-line"></div><div class="answer-line"></div></div>
+        </div>
+      </div>
+
+      <div id="p4-answers" class="tab-panel">
+        <div class="section-title"><span class="sec-num">✦</span> 정답 및 해설</div>
+        <div class="answer-key-section">
+          <h3>변형문제 정답</h3>
+          <table class="answer-table">
+            <tr><th>문항</th><th>정답</th><th>해설</th></tr>
+            <tr><td>Q1</td><td>③</td><td>시간에 묶인 마음이 고통의 근원이며 현재 존재가 자유의 열쇠라는 것이 글의 핵심.</td></tr>
+            <tr><td>Q2</td><td>②</td><td>콜론 뒤 동격: 앞 문장 "one problem … at the core of our mental processes"의 구체화 = the time-bound mind itself.</td></tr>
+            <tr><td>Q3</td><td>④</td><td>discover + yourself(재귀대명사). 주어(you)와 목적어가 동일 대상이므로 you → yourself.</td></tr>
+            <tr><td>Q4</td><td>③</td><td>필자는 외부 문제가 모두 제거되어도 현재에 있지 않으면 비슷한 문제가 반복된다고 함. ③은 불일치.</td></tr>
+            <tr><td>Q5</td><td>④</td><td>(B) 마음의 오작동 = 과거·미래 집착 / (C) 가정법으로 반복되는 역경 구체화 / (A) 핵심 문제 + 결론(현재 존재).</td></tr>
+          </table>
+        </div>
+        <div class="answer-key-section">
+          <h3>서술형 모범답안</h3>
+          <div class="model-answer-box"><div class="ma-label">서술형 1</div><p>(A) time-bound mind (또는: attachment to past/future)<br>(B) present</p></div>
+          <div class="model-answer-box" style="margin-top:12px"><div class="ma-label">서술형 2</div><p>Even if all problems are removed, without becoming more present and conscious, a person would soon face a similar set of problems again.</p></div>
+        </div>
+      </div>
+    </div>
+    <!-- END PASSAGE 4 -->
+
+  </div><!-- content-area -->
+</div><!-- main -->
+
+<script>
+let currentPassage = 0;
+let currentTab = 'analysis';
+
+const passageData = [
+  { label: 'A-64', title: '성찰적 사고와 감정적 성숙' },
+  { label: 'A-65', title: '질문의 가치와 학습' },
+  { label: 'A-66', title: '게임 중독과 접근성' },
+  { label: 'A-67', title: '수학의 예측과 제어' },
+  { label: 'A-68', title: '현재에 존재하는 자유' },
+];
+
+const explanations = {
+  p0q1: '③ 성찰적 사고로 감정적 명확성과 진실성을 얻는 방법이 글의 핵심 주제입니다.',
+  p0q2: '② 바로 뒤 "stepping back from the immediate influence of emotions"와 의미상 distance yourself가 연결됩니다.',
+  p0q3: '③ enable + O + to-V 병렬: distance yourself <b>and examine</b>이 되어야 합니다. examining(분사)은 오류.',
+  p0q4: '③ 트라우마 경험자들은 유사 상황을 "at all costs 기필코 피한다"고 했으므로 ③은 불일치.',
+  p0q5: '③ (B) 두 반응 대비 → 성찰적 사고 도입 / (C) 그것의 구체적 내용 / (A) 효과와 결론.',
+  p1q1: '③ 글 전체가 답 중심 교육을 비판하고 질문 중심 학습으로의 전환을 제안하는 내용입니다.',
+  p1q2: '② 바로 뒤 "These systems are integrated … as grading"이 답 검증 시스템을 가리킵니다.',
+  p1q3: '④ those <b>deemed</b> "best": those가 수동 관계이므로 과거분사 deemed. deeming(능동)은 오류.',
+  p1q4: '④ 필자는 현 시스템이 질문을 장려하지 않는다고 비판합니다. "충분히 장려한다"는 내용 없음.',
+  p1q5: '④ (B) 클리프 → 답 강박과 학습 연결 / (C) 현 시스템 = 성적 평가 / (A) 대안 제시 및 결론.',
+  p2q1: '② 접근성이 게임 중독의 핵심 원인이고, 산업이 의도적으로 확장해 왔다는 내용이 핵심입니다.',
+  p2q2: '③ 앞뒤 문맥 모두 "기기에 있어야 중독된다 / 모든 화면에 이용 가능"이므로 availability.',
+  p2q3: '④ 동명사 주어 자리: <b>Transform → Transforming</b>. 동사원형은 주어 자리에 불가.',
+  p2q4: '③ "no matter how far you are from games, resisting the temptation is <b>never easy</b>" — 멀리 있어도 쉽지 않다고 했으므로 ③은 불일치.',
+  p2q5: '④ (B) 접근성 = 중독 핵심 (전문가 인용) / (C) 강박 게임 지속 증가 전망 / (A) 산업의 의도적 전략.',
+  p3q1: '② 수학의 예측 기능 소개 후 제어 기능으로 확장하고, 한계도 언급하는 균형 잡힌 내용입니다.',
+  p3q2: '③ 바로 뒤 "to make it do what you want"가 control의 의미를 구체화합니다.',
+  p3q3: '⑤ to부정사 부정: <b>not to be</b>가 올바른 형태. "to not be"는 비문.',
+  p3q4: '③ "Without a sophisticated mathematical control system, the space shuttle would fly like a brick" — 제어 시스템 없으면 안정 비행 불가. ③은 불일치.',
+  p3q5: '③ (B) 역할 확장(예측→제어) 전환 / (A) 제어 시스템 구체 사례 / (C) 한계 제시(날씨 제어).',
+  p4q1: '③ 시간에 묶인 마음이 고통의 근원이며 현재 존재가 자유의 열쇠라는 것이 글의 핵심입니다.',
+  p4q2: '② 콜론 뒤 동격: "one problem … at the core of our mental processes"의 구체화 = the time-bound mind itself.',
+  p4q3: '④ discover + <b>yourself</b>(재귀대명사). 주어(you)와 목적어가 동일 대상이면 재귀대명사 사용.',
+  p4q4: '③ 필자는 외부 문제가 제거되어도 현재에 있지 않으면 문제가 반복된다고 합니다. ③은 불일치.',
+  p4q5: '④ (B) 마음의 오작동 = 과거·미래 집착 / (C) 가정법으로 반복되는 역경 구체화 / (A) 핵심 문제 + 결론.',
+};
+
+function handleChoice(el) {
+  const ul = el.closest('ul');
+  const qid = ul.dataset.qid;
+  if (ul.classList.contains('locked')) return;
+
+  ul.classList.add('locked');
+  const isCorrect = el.dataset.correct === 'true';
+
+  // 모든 선택지 잠금 처리
+  ul.querySelectorAll('.choice-item').forEach(item => {
+    item.classList.add('locked');
+    if (item.dataset.correct === 'true') {
+      item.classList.add('reveal-correct');
+      item.querySelector('.choice-feedback').textContent = '✓';
+    }
+  });
+
+  // 클릭한 항목 표시
+  if (isCorrect) {
+    el.classList.remove('reveal-correct');
+    el.classList.add('correct');
+    el.querySelector('.choice-feedback').textContent = '✓';
+  } else {
+    el.classList.remove('reveal-correct');
+    el.classList.add('wrong');
+    el.querySelector('.choice-feedback').textContent = '✗';
+  }
+
+  // 해설 표시
+  const resultEl = document.getElementById(qid + '-result');
+  if (resultEl) {
+    resultEl.innerHTML = (isCorrect ? '✅ 정답입니다! ' : '❌ 오답입니다. ') + (explanations[qid] || '');
+    resultEl.className = 'q-result show ' + (isCorrect ? 'correct-result' : 'wrong-result');
+  }
+
+  // 다시 풀기 버튼 표시
+  const resetBtn = document.getElementById(qid + '-reset');
+  if (resetBtn) resetBtn.classList.add('show');
+}
+
+function resetQuiz(qid) {
+  const ul = document.querySelector(`ul[data-qid="${qid}"]`);
+  if (!ul) return;
+  ul.classList.remove('locked');
+  ul.querySelectorAll('.choice-item').forEach(item => {
+    item.classList.remove('locked', 'correct', 'wrong', 'reveal-correct');
+    item.querySelector('.choice-feedback').textContent = '';
+  });
+  const resultEl = document.getElementById(qid + '-result');
+  if (resultEl) { resultEl.className = 'q-result'; resultEl.innerHTML = ''; }
+  const resetBtn = document.getElementById(qid + '-reset');
+  if (resetBtn) resetBtn.classList.remove('show');
+}
+
+function selectPassage(idx) {
+  document.querySelectorAll('.passage-content').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.passage-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById('passage-' + idx).style.display = 'block';
+  document.querySelectorAll('.passage-btn')[idx].classList.add('active');
+  document.getElementById('header-label').textContent = passageData[idx].label;
+  document.getElementById('header-title').textContent = passageData[idx].title;
+  currentPassage = idx;
+  selectTab('analysis');
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+}
+
+function selectTab(tabName) {
+  currentTab = tabName;
+  const passageEl = document.getElementById('passage-' + currentPassage);
+  passageEl.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+  const target = document.getElementById('p' + currentPassage + '-' + tabName);
+  if (target) target.classList.add('active');
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const match = this.getAttribute('onclick').match(/selectTab\('(.+?)'\)/);
+    if (match) selectTab(match[1]);
+  });
+});
+</script>
+</body>
+</html>
